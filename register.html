@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ELIDZ Skills Portal</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root { 
+            --primary-color: #111111; 
+            --secondary-color: #4CAF50; 
+            --accent-color: #ff6b35; 
+            --text-color: #333; 
+            --light-gray: #f4f4f4; 
+            --border-color: #ddd; 
+            --shadow: 0 2px 10px rgba(0,0,0,0.1); 
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-gray);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: #333;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .logo-section h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .nav {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-login, .btn-register {
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-register {
+            background: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            color: white;
+        }
+
+        .btn-login:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .btn-register:hover {
+            background: #e55a2b;
+            border-color: #e55a2b;
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 2rem 0;
+            flex: 1;
+        }
+
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .registration-form {
+            padding: 2rem;
+        }
+
+        .form-container h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        input, select, textarea {
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: normal;
+        }
+
+        .checkbox-label input {
+            margin: 0;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e55a2b;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Form Steps */
+        .form-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border-color);
+            z-index: 1;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .step.active .step-circle {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: white;
+        }
+
+        .step.completed .step-circle {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        /* Navigation Buttons */
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        /* Password Strength */
+        .password-strength {
+            margin-top: 0.5rem;
+        }
+
+        .strength-bar {
+            height: 5px;
+            background: #eee;
+            border-radius: 5px;
+            margin-top: 0.25rem;
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+        }
+
+        .strength-weak { background: #e74c3c; width: 33%; }
+        .strength-medium { background: #f39c12; width: 66%; }
+        .strength-strong { background: #27ae60; width: 100%; }
+
+        .strength-text {
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-steps {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .form-steps::before {
+                display: none;
+            }
+
+            .step {
+                flex-direction: row;
+                gap: 1rem;
+            }
+
+            .form-navigation {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .form-navigation .btn {
+                width: 100%;
+            }
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Employer-specific fields */
+        .employer-field {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo-section">
+                <a href="index.html" class="logo-placeholder" style="display:block;">
+                    <img src="elidz-logo.jpeg" alt="ELIDZ Logo" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+                </a>
+                <h1>Create Your Account</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="btn-login">Home</a>
+                <a href="login.html" class="btn-register">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="form-section">
+        <div class="container">
+            <div class="form-container">
+                <form id="registrationForm" class="registration-form">
+                    <!-- Form Steps Indicator -->
+                    <div class="form-steps">
+                        <div class="step active" id="step1">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Personal Info</div>
+                        </div>
+                        <div class="step" id="step2">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">Employment & Education</div>
+                        </div>
+                        <div class="step" id="step3">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Skills & Experience</div>
+                        </div>
+                        <div class="step" id="step4">
+                            <div class="step-circle">4</div>
+                            <div class="step-label">Account Setup</div>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Personal Information -->
+                    <div class="form-step active" id="step1-form">
+                        <h2>Personal Information</h2>
+                        
+                        <!-- Sector Role Field -->
+                        <div class="form-group">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="sector">I am a: *</label>
+                                    <select id="sector" name="sector" required>
+                                        <option value="">Select Sector</option>
+                                        <option value="user">Job Seeker / User</option>
+                                        <option value="employer">Employer / Business</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="location">Province: *</label>
+                                    <select id="location" name="location" required>                         
+                                        <option value="">Select Province</option>
+                                        <option value="eastern-cape">Eastern Cape</option>
+                                        <option value="free-state">Free State</option>
+                                        <option value="gauteng">Gauteng</option>
+                                        <option value="kwazulu-natal">KwaZulu-Natal</option>
+                                        <option value="limpopo">Limpopo</option>
+                                        <option value="mpumalanga">Mpumalanga</option>
+                                        <option value="northern-cape">Northern Cape</option>
+                                        <option value="north-west">North West</option>
+                                        <option value="western-cape">Western Cape</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="name">First Name *</label>
+                                    <input type="text" id="name" name="name" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="surname">Last Name *</label>
+                                    <input type="text" id="surname" name="surname" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="id_number">ID Number</label>
+                                    <input type="text" id="id_number" name="id_number">
+                                </div>
+                                <div class="form-field">
+                                    <label for="date_of_birth">Date of Birth</label>
+                                    <input type="date" id="date_of_birth" name="date_of_birth">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="sub_location">Sub-location</label>
+                                    <input type="text" id="sub_location" name="sub_location" placeholder="e.g., Township, Village">
+                                </div>
+                                <div class="form-field">
+                                    <label for="gender">Gender *</label>
+                                    <select id="gender" name="gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                        <option value="prefer-not-to-say">Prefer not to say</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Full Address</label>
+                            <textarea id="address" name="address" placeholder="Enter your complete address"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="age">Age *</label>
+                                    <input type="number" id="age" name="age" min="16" max="100" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="disability_status">Do you have a disability?</label>
+                                    <select id="disability_status" name="disability_status">
+                                        <option value="false">No</option>
+                                        <option value="true">Yes</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="disability_details">Disability Details (if applicable)</label>
+                            <input type="text" id="disability_details" name="disability_details" placeholder="Describe your disability">
+                        </div>
+
+                        <!-- Employer-specific fields -->
+                        <div class="employer-field" id="employerFields">
+                            <div class="form-group">
+                                <h3>Company Information</h3>
+                                <div class="form-row">
+                                    <div class="form-field">
+                                        <label for="company_name">Company Name *</label>
+                                        <input type="text" id="company_name" name="company_name" placeholder="Your business/organization name">
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="industry">Industry</label>
+                                        <input type="text" id="industry" name="industry" placeholder="e.g., Manufacturing, IT, Retail">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="form-row">
+                                    <div class="form-field">
+                                        <label for="company_size">Company Size</label>
+                                        <select id="company_size" name="company_size">
+                                            <option value="">Select Size</option>
+                                            <option value="1-10">1-10 employees</option>
+                                            <option value="11-50">11-50 employees</option>
+                                            <option value="51-200">51-200 employees</option>
+                                            <option value="201-500">201-500 employees</option>
+                                            <option value="501+">501+ employees</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-field">
+                                        <label for="website">Website</label>
+                                        <input type="url" id="website" name="website" placeholder="https://yourcompany.com">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-navigation">
+                            <div></div> <!-- Empty div for spacing -->
+                            <button type="button" class="btn btn-primary" onclick="nextStep(2)">Next: Employment & Education</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Employment & Education -->
+                    <div class="form-step" id="step2-form">
+                        <h2>Employment & Education</h2>
+                        
+                        <div class="form-group">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="employment_status">Employment Status *</label>
+                                    <select id="employment_status" name="employment_status" required>
+                                        <option value="">Select Status</option>
+                                        <option value="employed">Employed</option>
+                                        <option value="unemployed">Unemployed</option>
+                                        <option value="student">Student</option>
+                                        <option value="self_employed">Self-Employed</option>
+                                        <option value="seeking_internship">Seeking Internship</option>
+                                        <option value="seeking_work">Seeking Work</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="current_employer">Current Employer</label>
+                                    <input type="text" id="current_employer" name="current_employer" placeholder="If employed">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="current_position">Current Position</label>
+                                    <input type="text" id="current_position" name="current_position" placeholder="Your job title">
+                                </div>
+                                <div class="form-field">
+                                    <label for="years_of_experience">Years of Experience</label>
+                                    <input type="number" id="years_of_experience" name="years_of_experience" min="0" max="50" placeholder="Total years">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="highest_qualification">Highest Qualification *</label>
+                                    <select id="highest_qualification" name="highest_qualification" required>
+                                        <option value="">Select Qualification</option>
+                                        <option value="less-than-matric">Less than Matric</option>
+                                        <option value="matric">Matric / Grade 12</option>
+                                        <option value="certificate">Certificate</option>
+                                        <option value="diploma">Diploma</option>
+                                        <option value="bachelor-degree">Bachelor's Degree</option>
+                                        <option value="honours-degree">Honours Degree</option>
+                                        <option value="masters-degree">Master's Degree</option>
+                                        <option value="doctorate">Doctorate</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label for="institution">Institution</label>
+                                    <input type="text" id="institution" name="institution" placeholder="School/University name">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="year_completed">Year Completed</label>
+                                    <input type="number" id="year_completed" name="year_completed" min="1950" max="2024" placeholder="YYYY">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="qualifications">Additional Qualifications</label>
+                            <textarea id="qualifications" name="qualifications" placeholder="List any other qualifications, courses, or certifications you have completed"></textarea>
+                        </div>
+
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(1)">Previous</button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep(3)">Next: Skills & Experience</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Skills & Experience -->
+                    <div class="form-step" id="step3-form">
+                        <h2>Skills & Experience</h2>
+                        
+                        <div class="form-group">
+                            <label for="skills">Skills & Competencies *</label>
+                            <textarea id="skills" name="skills" placeholder="List your skills (e.g., Computer Literacy, Communication, Technical Skills, Customer Service, etc.)" required></textarea>
+                            <small style="color: #666; font-size: 0.8rem;">Separate skills with commas</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="languages">Languages Spoken</label>
+                            <input type="text" id="languages" name="languages" placeholder="e.g., English, Xhosa, Zulu, Afrikaans">
+                            <small style="color: #666; font-size: 0.8rem;">Separate languages with commas</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="certifications">Professional Certifications</label>
+                            <textarea id="certifications" name="certifications" placeholder="List any professional certifications, licenses, or specialized training"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="experience">Work Experience</label>
+                            <textarea id="experience" name="experience" placeholder="Describe your work experience, previous jobs, responsibilities, and achievements"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="career_goals">Career Goals & Aspirations</label>
+                            <textarea id="career_goals" name="career_goals" placeholder="What are your career objectives? What type of work are you seeking?"></textarea>
+                        </div>
+
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(2)">Previous</button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep(4)">Next: Account Setup</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Account Setup -->
+                    <div class="form-step" id="step4-form">
+                        <h2>Create Password</h2>
+                        
+                        <div class="form-group">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="password">Password *</label>
+                                    <input type="password" id="password" name="password" required minlength="6" oninput="checkPasswordStrength(this.value)">
+                                    <div class="password-strength">
+                                        <div class="strength-bar">
+                                            <div class="strength-fill" id="strengthFill"></div>
+                                        </div>
+                                        <div class="strength-text" id="strengthText">Password strength</div>
+                                    </div>
+                                </div>
+                                <div class="form-field">
+                                    <label for="confirmPassword">Confirm Password *</label>
+                                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="newsletter_opt_in" name="newsletter_opt_in" checked>
+                                        I want to receive newsletter and updates about opportunities
+                                    </label>
+                                </div>
+                                <div class="form-field">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="job_alerts" name="job_alerts" checked>
+                                        I want to receive job alerts and notifications
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms_agreement" name="terms_agreement" required>
+                                I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a> *
+                            </label>
+                        </div>
+
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(3)">Previous</button>
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <span class="loading" id="submitLoading" style="display: none;"></span>
+                                Create Account
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-footer">
+                        <p>Already have an account? <a href="login.html">Login here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Supabase Configuration
+        const SUPABASE_URL = 'https://llmhrrhnmhzzgbneiybs.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxsbWhycmhubWh6emdibmVpeWJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM4MzU5MDIsImV4cCI6MjA3OTQxMTkwMn0.IdlLPz1yi1By1qCr2OCzrJJ7Gg_54SpMOMsy7F6h2nA';
+
+        // Initialize Supabase client
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Current step tracking
+        let currentStep = 1;
+
+        // Password strength checker
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            const strengthFill = document.getElementById('strengthFill');
+            const strengthText = document.getElementById('strengthText');
+
+            if (password.length >= 6) strength += 25;
+            if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength += 25;
+            if (password.match(/\d/)) strength += 25;
+            if (password.match(/[^a-zA-Z\d]/)) strength += 25;
+
+            // Remove all classes first
+            strengthFill.className = 'strength-fill';
+            
+            if (strength < 50) {
+                strengthFill.classList.add('strength-weak');
+                strengthText.textContent = 'Weak Password';
+                strengthText.style.color = '#e74c3c';
+            } else if (strength < 75) {
+                strengthFill.classList.add('strength-medium');
+                strengthText.textContent = 'Medium Password';
+                strengthText.style.color = '#f39c12';
+            } else {
+                strengthFill.classList.add('strength-strong');
+                strengthText.textContent = 'Strong Password';
+                strengthText.style.color = '#27ae60';
+            }
+        }
+
+        // Step navigation functions
+        function nextStep(step) {
+            // Validate current step before proceeding
+            if (!validateStep(currentStep)) {
+                return;
+            }
+
+            // Hide current step
+            document.getElementById(`step${currentStep}-form`).classList.remove('active');
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+
+            // Show next step
+            document.getElementById(`step${step}-form`).classList.add('active');
+            document.getElementById(`step${step}`).classList.add('active');
+
+            // Mark previous step as completed
+            document.getElementById(`step${currentStep}`).classList.add('completed');
+
+            currentStep = step;
+        }
+
+        function prevStep(step) {
+            // Hide current step
+            document.getElementById(`step${currentStep}-form`).classList.remove('active');
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+
+            // Show previous step
+            document.getElementById(`step${step}-form`).classList.add('active');
+            document.getElementById(`step${step}`).classList.add('active');
+
+            // Remove completed class from current step
+            document.getElementById(`step${currentStep}`).classList.remove('completed');
+
+            currentStep = step;
+        }
+
+        // Step validation
+        function validateStep(step) {
+            const form = document.getElementById('registrationForm');
+            const inputs = form.querySelectorAll(`#step${step}-form [required]`);
+            
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.style.borderColor = '#e74c3c';
+                    
+                    // Add error message if not exists
+                    if (!input.nextElementSibling || !input.nextElementSibling.classList.contains('error-message')) {
+                        const errorMsg = document.createElement('div');
+                        errorMsg.className = 'error-message';
+                        errorMsg.style.color = '#e74c3c';
+                        errorMsg.style.fontSize = '0.8rem';
+                        errorMsg.style.marginTop = '0.25rem';
+                        errorMsg.textContent = 'This field is required';
+                        input.parentNode.appendChild(errorMsg);
+                    }
+                } else {
+                    input.style.borderColor = '';
+                    // Remove error message if exists
+                    const errorMsg = input.parentNode.querySelector('.error-message');
+                    if (errorMsg) {
+                        errorMsg.remove();
+                    }
+                }
+            });
+
+            // Special validation for step 4 (password confirmation)
+            if (step === 4) {
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (password !== confirmPassword) {
+                    isValid = false;
+                    document.getElementById('confirmPassword').style.borderColor = '#e74c3c';
+                    showNotification('Passwords do not match!', 'error');
+                }
+
+                if (!document.getElementById('terms_agreement').checked) {
+                    isValid = false;
+                    showNotification('You must agree to the Terms of Service and Privacy Policy', 'error');
+                }
+            }
+
+            if (!isValid) {
+                showNotification('Please fill in all required fields correctly', 'error');
+            }
+
+            return isValid;
+        }
+
+        // Dynamic form changes based on sector
+        document.getElementById('sector').addEventListener('change', function() {
+            const sector = this.value;
+            const employerFields = document.getElementById('employerFields');
+            const companyNameField = document.getElementById('company_name');
+            
+            if (sector === 'employer') {
+                // Show employer-specific fields
+                employerFields.style.display = 'block';
+                // Make company name required for employers
+                companyNameField.required = true;
+            } else {
+                // Hide employer-specific fields
+                employerFields.style.display = 'none';
+                // Remove required attribute for non-employers
+                companyNameField.required = false;
+                // Clear employer fields
+                document.querySelectorAll('#employerFields input, #employerFields select').forEach(field => {
+                    field.value = '';
+                });
+            }
+        });
+
+        // Registration functionality
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Validate final step
+            if (!validateStep(4)) {
+                return;
+            }
+
+            const formData = new FormData(this);
+            const userData = {
+                // Sector Information
+                sector: formData.get('sector'),
+
+                // Personal Information
+                name: formData.get('name'),
+                surname: formData.get('surname'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                id_number: formData.get('id_number'),
+                date_of_birth: formData.get('date_of_birth'),
+                location: formData.get('location'),
+                sub_location: formData.get('sub_location'),
+                address: formData.get('address'),
+                gender: formData.get('gender'),
+                age: parseInt(formData.get('age')),
+                disability_status: formData.get('disability_status') === 'true',
+                disability_details: formData.get('disability_details'),
+
+                // Employment Information
+                employment_status: formData.get('employment_status'),
+                current_employer: formData.get('current_employer'),
+                current_position: formData.get('current_position'),
+                years_of_experience: parseInt(formData.get('years_of_experience')) || 0,
+
+                // Education Information
+                highest_qualification: formData.get('highest_qualification'),
+                qualifications: formData.get('qualifications'),
+                institution: formData.get('institution'),
+                year_completed: parseInt(formData.get('year_completed')) || null,
+
+                // Skills and Experience
+                skills: formData.get('skills'),
+                languages: formData.get('languages'),
+                certifications: formData.get('certifications'),
+                experience: formData.get('experience'),
+                career_goals: formData.get('career_goals'),
+
+                // Account Preferences
+                newsletter_opt_in: formData.get('newsletter_opt_in') === 'on',
+                job_alerts: formData.get('job_alerts') === 'on',
+
+                // Security
+                password: formData.get('password')
+            };
+
+            // Add employer data if applicable
+            if (userData.sector === 'employer') {
+                userData.company_name = formData.get('company_name');
+                userData.industry = formData.get('industry');
+                userData.company_size = formData.get('company_size');
+                userData.website = formData.get('website');
+            }
+
+            try {
+                // Show loading state
+                const submitBtn = document.getElementById('submitBtn');
+                const submitLoading = document.getElementById('submitLoading');
+                submitLoading.style.display = 'inline-block';
+                submitBtn.disabled = true;
+
+                // Confirm password
+                if (userData.password !== formData.get('confirmPassword')) {
+                    showNotification('Passwords do not match!', 'error');
+                    submitLoading.style.display = 'none';
+                    submitBtn.disabled = false;
+                    return;
+                }
+
+                // Create auth user
+                const { data: authData, error: authError } = await supabase.auth.signUp({
+                    email: userData.email,
+                    password: userData.password,
+                    options: {
+                        data: {
+                            name: userData.name,
+                            surname: userData.surname,
+                            role: userData.sector === 'employer' ? 'employer' : 'user'
+                        }
+                    }
+                });
+
+                if (authError) {
+                    if (authError.message.includes('User already registered')) {
+                        showNotification('An account with this email already exists. Please login instead.', 'error');
+                    } else {
+                        throw authError;
+                    }
+                    submitLoading.style.display = 'none';
+                    submitBtn.disabled = false;
+                    return;
+                }
+
+                // Update profile with additional data (excluding password)
+                const { password, ...profileData } = userData;
+                
+                const { data: profile, error: profileError } = await supabase
+                    .from('profiles')
+                    .update(profileData)
+                    .eq('id', authData.user.id)
+                    .select()
+                    .single();
+
+                if (profileError) {
+                    console.error('Profile update error:', profileError);
+                }
+
+                // If user is an employer, also create employer record
+                if (userData.sector === 'employer') {
+                    const { data: employer, error: employerError } = await supabase
+                        .from('employers')
+                        .insert([{
+                            name: userData.company_name,
+                            contact_email: userData.email,
+                            contact_phone: userData.phone,
+                            industry: userData.industry,
+                            website: userData.website,
+                            company_size: userData.company_size,
+                            description: `Employer registered through portal - ${userData.company_name}`,
+                            is_active: true,
+                            is_verified: false
+                        }])
+                        .select()
+                        .single();
+
+                    if (employerError) {
+                        console.error('Employer creation error:', employerError);
+                    }
+                }
+
+                showNotification('Registration successful! Please check your email for verification and then login.', 'success');
+                
+                // Redirect to login page after 3 seconds
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 3000);
+
+            } catch (error) {
+                console.error('Registration error:', error);
+                showNotification('Error during registration: ' + error.message, 'error');
+                
+                // Re-enable submit button
+                const submitLoading = document.getElementById('submitLoading');
+                const submitBtn = document.getElementById('submitBtn');
+                submitLoading.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Real-time validation for required fields
+        document.querySelectorAll('input[required], select[required], textarea[required]').forEach(input => {
+            input.addEventListener('blur', function() {
+                if (!this.value.trim()) {
+                    this.style.borderColor = '#e74c3c';
+                } else {
+                    this.style.borderColor = '';
+                }
+            });
+
+            input.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    this.style.borderColor = '';
+                    // Remove error message if exists
+                    const errorMsg = this.parentNode.querySelector('.error-message');
+                    if (errorMsg) {
+                        errorMsg.remove();
+                    }
+                }
+            });
+        });
+
+        // Disability details visibility
+        document.getElementById('disability_status').addEventListener('change', function() {
+            const disabilityDetails = document.getElementById('disability_details');
+            if (this.value === 'true') {
+                disabilityDetails.parentNode.style.display = 'flex';
+            } else {
+                disabilityDetails.parentNode.style.display = 'none';
+                disabilityDetails.value = '';
+            }
+        });
+
+        // Initialize disability details visibility
+        document.addEventListener('DOMContentLoaded', function() {
+            const disabilityStatus = document.getElementById('disability_status');
+            const disabilityDetails = document.getElementById('disability_details');
+            if (disabilityStatus.value !== 'true') {
+                disabilityDetails.parentNode.style.display = 'none';
+            }
+
+            // Initialize employer fields visibility
+            const sector = document.getElementById('sector');
+            const employerFields = document.getElementById('employerFields');
+            if (sector.value !== 'employer') {
+                employerFields.style.display = 'none';
+            }
+        });
+
+        // Utility function to show notification
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.custom-notification');
+            existingNotifications.forEach(notification => notification.remove());
+
+            const notification = document.createElement('div');
+            notification.className = 'custom-notification';
+            notification.textContent = message;
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${type === 'error' ? '#f44336' : type === 'success' ? '#4CAF50' : '#2196F3'};
+                color: white;
+                border-radius: 5px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+                z-index: 1000;
+                max-width: 300px;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        // Enter key support for forms
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const activeStepForm = document.querySelector('.form-step.active');
+                const submitButton = activeStepForm.querySelector('button[type="submit"]');
+                const nextButton = activeStepForm.querySelector('.btn-primary');
+                
+                if (submitButton) {
+                    submitButton.click();
+                } else if (nextButton) {
+                    nextButton.click();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

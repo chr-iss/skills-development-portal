@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ELIDZ Skills Portal</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root { 
+            --primary-color: #111111; 
+            --secondary-color: #4CAF50; 
+            --accent-color: #ff6b35; 
+            --text-color: #333; 
+            --light-gray: #f4f4f4; 
+            --border-color: #ddd; 
+            --shadow: 0 2px 10px rgba(0,0,0,0.1); 
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-gray);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: #333;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .logo-section h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .nav {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .welcome-message {
+            font-weight: 500;
+        }
+
+        .btn-login {
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-login:hover {
+            background: #ff6b35;
+            border-color: #ff6b35;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            padding: 2rem 0;
+            flex: 1;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            background: black;
+            color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            padding: 1rem;
+            text-decoration: none;
+            color: white;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: #ff6b35;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .dashboard-content {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #ff6b35;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        /* Stats and Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), #111);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table th {
+            background: var(--light-gray);
+            font-weight: 600;
+            color: var(--primary-color);
+            position: sticky;
+            top: 0;
+        }
+
+        .data-table tr:hover {
+            background: rgba(255, 107, 53, 0.08);
+            transform: scale(1.01);
+        }
+
+        .data-table tr {
+            transition: all 0.2s ease;
+        }
+
+        /* Chart Styles */
+        .charts-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .chart-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.2);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .chart-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .chart-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .analytics-charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Search and Filter Styles */
+        .search-box {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        input, select, textarea {
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 5px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Report Styles */
+        .report-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .report-card {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .report-card:hover {
+            border-left-color: #ff6b35;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.2);
+            background: white;
+        }
+
+        .export-options {
+            margin-bottom: 2rem;
+        }
+
+        .export-options h3 {
+            margin-bottom: 1rem;
+        }
+
+        .report-output {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 8px;
+            min-height: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .report-output:hover {
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            box-shadow: 0 2px 10px rgba(255, 107, 53, 0.1);
+        }
+
+        /* Activity List */
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .activity-item {
+            padding: 1rem;
+            background: var(--light-gray);
+            border-radius: 5px;
+            border-left: 4px solid var(--accent-color);
+            transition: all 0.3s ease;
+        }
+
+        .activity-item:hover {
+            border-left-color: #ff6b35;
+            transform: translateX(5px);
+            background: white;
+            box-shadow: 0 2px 8px rgba(255, 107, 53, 0.15);
+        }
+
+        /* Action Buttons in Table */
+        .data-table .btn-secondary {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            margin: 0 0.2rem;
+        }
+
+        .data-table .btn-secondary:hover {
+            background: #ff6b35;
+            transform: translateY(-1px);
+        }
+
+        /* Status badges */
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-pending { background: #fff3e0; color: #f57c00; }
+        .status-verified { background: #e8f5e8; color: #2e7d32; }
+        .status-rejected { background: #ffebee; color: #d32f2f; }
+        .status-published { background: #e8f5e8; color: #2e7d32; }
+        .status-draft { background: #f5f5f5; color: #616161; }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+
+            .analytics-charts {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .nav-item:hover {
+                transform: translateX(0);
+            }
+
+            .activity-item:hover {
+                transform: translateX(0);
+            }
+        }
+
+        /* Loading States */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #ff6b35;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo-section">
+                <a href="index.html" class="logo-placeholder" style="display:block;">
+                    <img src="elidz-logo.jpeg" alt="ELIDZ Logo" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+                </a>
+                <h1>Admin Dashboard</h1>
+            </div>
+            <nav class="nav">
+                <span class="welcome-message" id="welcomeMessage">Welcome, Admin!</span>
+                <a href="#" onclick="logout()" class="btn-login">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-grid">
+                <div class="sidebar">
+                    <nav class="sidebar-nav">
+                        <a href="#overview" class="nav-item active">Overview</a>
+                        <a href="#users" class="nav-item">User Management</a>
+                        <a href="#training" class="nav-item">Training Management</a>
+                        <a href="#jobs" class="nav-item">Job Management</a>
+                        <a href="#applications" class="nav-item">Applications</a>
+                        <a href="#documents" class="nav-item">Document Verification</a>
+                        <a href="#reports" class="nav-item">Reports</a>
+                        <a href="#analytics" class="nav-item">Analytics</a>
+                    </nav>
+                </div>
+
+                <div class="dashboard-content">
+                    <!-- Overview Section -->
+                    <div id="overview" class="content-section active">
+                        <h2>System Overview</h2>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card" onclick="loadUsersTable()">
+                                <div class="stat-number" id="totalUsers">0</div>
+                                <div class="stat-label">Total Users</div>
+                            </div>
+                            <div class="stat-card" onclick="loadTrainingOpportunities()">
+                                <div class="stat-number" id="totalTraining">0</div>
+                                <div class="stat-label">Training Programs</div>
+                            </div>
+                            <div class="stat-card" onclick="loadJobOpportunities()">
+                                <div class="stat-number" id="totalJobs">0</div>
+                                <div class="stat-label">Job Opportunities</div>
+                            </div>
+                            <div class="stat-card" onclick="loadApplications()">
+                                <div class="stat-number" id="totalApplications">0</div>
+                                <div class="stat-label">Total Applications</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="newUsersToday">0</div>
+                                <div class="stat-label">New Users Today</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="pendingDocuments">0</div>
+                                <div class="stat-label">Pending Documents</div>
+                            </div>
+                        </div>
+
+                        <div class="charts-container">
+                            <div class="chart-card">
+                                <h3>Users by Location</h3>
+                                <canvas id="locationChart"></canvas>
+                            </div>
+                            <div class="chart-card">
+                                <h3>Employment Status</h3>
+                                <canvas id="employmentChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="recent-activity">
+                            <h3>Recent Activity</h3>
+                            <div id="recentActivity" class="activity-list">
+                                <!-- Recent activity will be listed here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Management Section -->
+                    <div id="users" class="content-section">
+                        <div class="section-header">
+                            <h2>User Management</h2>
+                            <div class="search-box">
+                                <input type="text" id="userSearch" placeholder="Search users...">
+                                <button class="btn btn-secondary" onclick="searchUsers()">Search</button>
+                            </div>
+                        </div>
+
+                        <div class="filters">
+                            <select id="locationFilter">
+                                <option value="">All Locations</option>
+                                <option value="east-london">East London</option>
+                                <option value="buffalo-city">Buffalo City</option>
+                                <option value="mdantsane">Mdantsane</option>
+                                <option value="zwelitsha">Zwelitsha</option>
+                            </select>
+                            <select id="employmentFilter">
+                                <option value="">All Statuses</option>
+                                <option value="employed">Employed</option>
+                                <option value="unemployed">Unemployed</option>
+                                <option value="student">Student</option>
+                                <option value="self_employed">Self Employed</option>
+                            </select>
+                            <select id="roleFilter">
+                                <option value="">All Roles</option>
+                                <option value="user">User</option>
+                                <option value="admin">Admin</option>
+                                <option value="moderator">Moderator</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="applyFilters()">Apply Filters</button>
+                            <button class="btn btn-secondary" onclick="clearFilters()">Clear Filters</button>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Location</th>
+                                        <th>Employment Status</th>
+                                        <th>Role</th>
+                                        <th>Last Login</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                    <!-- Users will be listed here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Training Management Section -->
+                    <div id="training" class="content-section">
+                        <div class="section-header">
+                            <h2>Training Management</h2>
+                            <button class="btn btn-primary" onclick="showAddTrainingModal()">Add Training</button>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Provider</th>
+                                        <th>Category</th>
+                                        <th>Location</th>
+                                        <th>Deadline</th>
+                                        <th>Status</th>
+                                        <th>Applications</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="trainingTableBody">
+                                    <!-- Training opportunities will be listed here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Job Management Section -->
+                    <div id="jobs" class="content-section">
+                        <div class="section-header">
+                            <h2>Job Management</h2>
+                            <button class="btn btn-primary" onclick="showAddJobModal()">Add Job</button>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Employer</th>
+                                        <th>Category</th>
+                                        <th>Location</th>
+                                        <th>Type</th>
+                                        <th>Deadline</th>
+                                        <th>Status</th>
+                                        <th>Applications</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="jobsTableBody">
+                                    <!-- Job opportunities will be listed here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Applications Section -->
+                    <div id="applications" class="content-section">
+                        <div class="section-header">
+                            <h2>Application Management</h2>
+                            <div class="filters">
+                                <select id="applicationTypeFilter">
+                                    <option value="all">All Applications</option>
+                                    <option value="training">Training</option>
+                                    <option value="job">Job</option>
+                                </select>
+                                <select id="applicationStatusFilter">
+                                    <option value="all">All Statuses</option>
+                                    <option value="submitted">Submitted</option>
+                                    <option value="under_review">Under Review</option>
+                                    <option value="shortlisted">Shortlisted</option>
+                                    <option value="accepted">Accepted</option>
+                                    <option value="rejected">Rejected</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Applicant</th>
+                                        <th>Opportunity</th>
+                                        <th>Type</th>
+                                        <th>Applied Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="applicationsTableBody">
+                                    <!-- Applications will be listed here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Document Verification Section -->
+                    <div id="documents" class="content-section">
+                        <div class="section-header">
+                            <h2>Document Verification</h2>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Document Name</th>
+                                        <th>Category</th>
+                                        <th>Upload Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="documentsTableBody">
+                                    <!-- Documents will be listed here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Reports Section -->
+                    <div id="reports" class="content-section">
+                        <h2>Generate Reports</h2>
+                        
+                        <div class="report-options">
+                            <div class="report-card">
+                                <h3>User Demographics Report</h3>
+                                <p>Detailed breakdown of user demographics including age, gender, location, and employment status</p>
+                                <button class="btn btn-primary" onclick="generateDemographicsReport()">Generate Report</button>
+                            </div>
+                            
+                            <div class="report-card">
+                                <h3>Skills Inventory Report</h3>
+                                <p>Comprehensive analysis of skills distribution across all users</p>
+                                <button class="btn btn-primary" onclick="generateSkillsReport()">Generate Report</button>
+                            </div>
+                            
+                            <div class="report-card">
+                                <h3>Training Program Report</h3>
+                                <p>Analysis of training programs, applications, and completion rates</p>
+                                <button class="btn btn-primary" onclick="generateTrainingReport()">Generate Report</button>
+                            </div>
+
+                            <div class="report-card">
+                                <h3>Employment Statistics Report</h3>
+                                <p>Employment trends and job application statistics</p>
+                                <button class="btn btn-primary" onclick="generateEmploymentReport()">Generate Report</button>
+                            </div>
+                        </div>
+
+                        <div class="export-options">
+                            <h3>Export Data</h3>
+                            <button class="btn btn-secondary" onclick="exportUsersToCSV()">Export Users (CSV)</button>
+                            <button class="btn btn-secondary" onclick="exportTrainingToCSV()">Export Training (CSV)</button>
+                            <button class="btn btn-secondary" onclick="exportJobsToCSV()">Export Jobs (CSV)</button>
+                            <button class="btn btn-secondary" onclick="exportApplicationsToCSV()">Export Applications (CSV)</button>
+                        </div>
+
+                        <div id="reportOutput" class="report-output">
+                            <!-- Generated reports will be displayed here -->
+                        </div>
+                    </div>
+
+                    <!-- Analytics Section -->
+                    <div id="analytics" class="content-section">
+                        <h2>Advanced Analytics</h2>
+                        <div class="analytics-charts">
+                            <div class="chart-card full-width">
+                                <h3>Registration Trends</h3>
+                                <canvas id="registrationTrendChart"></canvas>
+                            </div>
+                            <div class="chart-card">
+                                <h3>Age Distribution</h3>
+                                <canvas id="ageDistributionChart"></canvas>
+                            </div>
+                            <div class="chart-card">
+                                <h3>Skills Distribution</h3>
+                                <canvas id="skillsChart"></canvas>
+                            </div>
+                            <div class="chart-card">
+                                <h3>Application Success Rate</h3>
+                                <canvas id="successRateChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Training Modal -->
+    <div id="addTrainingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Training Opportunity</h3>
+                <button class="close-modal" onclick="closeModal('addTrainingModal')">&times;</button>
+            </div>
+            <form id="trainingForm">
+                <div class="form-group">
+                    <label for="trainingTitle">Title *</label>
+                    <input type="text" id="trainingTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="trainingDescription">Description *</label>
+                    <textarea id="trainingDescription" name="description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="trainingProvider">Provider *</label>
+                    <select id="trainingProvider" name="provider_id" required>
+                        <option value="">Select Provider</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="trainingCategory">Category *</label>
+                    <select id="trainingCategory" name="category_id" required>
+                        <option value="">Select Category</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="trainingType">Training Type</label>
+                    <select id="trainingType" name="training_type">
+                        <option value="online">Online</option>
+                        <option value="in_person">In Person</option>
+                        <option value="hybrid">Hybrid</option>
+                        <option value="self_paced">Self Paced</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="trainingLocation">Location</label>
+                    <input type="text" id="trainingLocation" name="location">
+                </div>
+                <div class="form-group">
+                    <label for="trainingDuration">Duration</label>
+                    <input type="text" id="trainingDuration" name="duration" placeholder="e.g., 6 weeks">
+                </div>
+                <div class="form-group">
+                    <label for="applicationDeadline">Application Deadline</label>
+                    <input type="date" id="applicationDeadline" name="application_deadline">
+                </div>
+                <div class="form-group">
+                    <label for="maxParticipants">Maximum Participants</label>
+                    <input type="number" id="maxParticipants" name="max_participants" min="1">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Create Training</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addTrainingModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Job Modal -->
+    <div id="addJobModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Job Opportunity</h3>
+                <button class="close-modal" onclick="closeModal('addJobModal')">&times;</button>
+            </div>
+            <form id="jobForm">
+                <div class="form-group">
+                    <label for="jobTitle">Title *</label>
+                    <input type="text" id="jobTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="jobDescription">Description *</label>
+                    <textarea id="jobDescription" name="description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="jobEmployer">Employer *</label>
+                    <select id="jobEmployer" name="employer_id" required>
+                        <option value="">Select Employer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="jobCategory">Category *</label>
+                    <select id="jobCategory" name="category_id" required>
+                        <option value="">Select Category</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="jobType">Job Type</label>
+                    <select id="jobType" name="job_type">
+                        <option value="full_time">Full Time</option>
+                        <option value="part_time">Part Time</option>
+                        <option value="contract">Contract</option>
+                        <option value="internship">Internship</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="jobLocation">Location *</label>
+                    <input type="text" id="jobLocation" name="location" required>
+                </div>
+                <div class="form-group">
+                    <label for="salaryRange">Salary Range</label>
+                    <input type="text" id="salaryRange" name="salary_range" placeholder="e.g., R15000 - R25000">
+                </div>
+                <div class="form-group">
+                    <label for="jobDeadline">Application Deadline</label>
+                    <input type="date" id="jobDeadline" name="application_deadline">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Create Job</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addJobModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Supabase Configuration
+        const SUPABASE_URL = 'https://llmhrrhnmhzzgbneiybs.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxsbWhycmhubWh6emdibmVpeWJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM4MzU5MDIsImV4cCI6MjA3OTQxMTkwMn0.IdlLPz1yi1By1qCr2OCzrJJ7Gg_54SpMOMsy7F6h2nA';
+
+        // Initialize Supabase client
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Global variables
+        let currentUser = null;
+        let allUsers = [];
+        let allTraining = [];
+        let allJobs = [];
+        let allApplications = [];
+        let allDocuments = [];
+        let charts = {};
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', async function() {
+            await checkAuth();
+            await loadDashboardData();
+            setupNavigation();
+            setupFormHandlers();
+            initializeCharts();
+        });
+
+        async function checkAuth() {
+            // Check if user is logged in
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!session) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Load user profile and check if admin
+            const { data: profile, error } = await supabase
+                .from('profiles')
+                .select('*')
+                .eq('id', session.user.id)
+                .single();
+
+            if (error || !profile || (profile.role !== 'admin' && profile.role !== 'moderator')) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            currentUser = profile;
+            document.getElementById('welcomeMessage').textContent = `Welcome, ${profile.name}!`;
+        }
+
+        async function loadDashboardData() {
+            await loadOverviewStats();
+            await loadUsersTable();
+            await loadTrainingOpportunities();
+            await loadJobOpportunities();
+            await loadApplications();
+            await loadDocumentsForVerification();
+            await loadProvidersAndCategories();
+        }
+
+        async function loadOverviewStats() {
+            try {
+                // Load all necessary data
+                const [users, training, jobs, applications, documents] = await Promise.all([
+                    getAllUsers(),
+                    getAllTraining(),
+                    getAllJobs(),
+                    getAllApplications(),
+                    getPendingDocuments()
+                ]);
+
+                // Update stats cards
+                document.getElementById('totalUsers').textContent = users.length;
+                document.getElementById('totalTraining').textContent = training.length;
+                document.getElementById('totalJobs').textContent = jobs.length;
+                document.getElementById('totalApplications').textContent = applications.length;
+                document.getElementById('newUsersToday').textContent = await getNewUsersToday(users);
+                document.getElementById('pendingDocuments').textContent = documents.length;
+
+                // Load recent activity
+                await loadRecentActivity(users, applications);
+
+            } catch (error) {
+                console.error('Error loading overview stats:', error);
+                showNotification('Error loading dashboard statistics', 'error');
+            }
+        }
+
+        async function getAllUsers() {
+            try {
+                const { data: users, error } = await supabase
+                    .from('profiles')
+                    .select('*')
+                    .order('updated_at', { ascending: false });
+
+                if (error) throw error;
+                allUsers = users || [];
+                return allUsers;
+            } catch (error) {
+                console.error('Error loading users:', error);
+                showNotification('Error loading users', 'error');
+                return [];
+            }
+        }
+
+        async function getAllTraining() {
+            try {
+                const { data: training, error } = await supabase
+                    .from('training_opportunities')
+                    .select(`
+                        *,
+                        training_providers (name),
+                        training_categories (name)
+                    `)
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+                allTraining = training || [];
+                return allTraining;
+            } catch (error) {
+                console.error('Error loading training:', error);
+                return [];
+            }
+        }
+
+        async function getAllJobs() {
+            try {
+                const { data: jobs, error } = await supabase
+                    .from('job_opportunities')
+                    .select(`
+                        *,
+                        employers (name),
+                        job_categories (name)
+                    `)
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+                allJobs = jobs || [];
+                return allJobs;
+            } catch (error) {
+                console.error('Error loading jobs:', error);
+                return [];
+            }
+        }
+
+        async function getAllApplications() {
+            try {
+                const { data: trainingApps, error: trainingError } = await supabase
+                    .from('training_applications')
+                    .select(`
+                        *,
+                        training_opportunities (title),
+                        profiles (name, surname)
+                    `);
+
+                const { data: jobApps, error: jobError } = await supabase
+                    .from('job_applications')
+                    .select(`
+                        *,
+                        job_opportunities (title),
+                        profiles (name, surname)
+                    `);
+
+                if (trainingError) throw trainingError;
+                if (jobError) throw jobError;
+
+                allApplications = [
+                    ...(trainingApps || []).map(app => ({ ...app, type: 'training' })),
+                    ...(jobApps || []).map(app => ({ ...app, type: 'job' }))
+                ];
+                return allApplications;
+            } catch (error) {
+                console.error('Error loading applications:', error);
+                return [];
+            }
+        }
+
+        async function getPendingDocuments() {
+            try {
+                const { data: documents, error } = await supabase
+                    .from('user_documents')
+                    .select(`
+                        *,
+                        document_categories (name),
+                        profiles (name, surname)
+                    `)
+                    .eq('status', 'pending');
+
+                if (error) throw error;
+                allDocuments = documents || [];
+                return allDocuments;
+            } catch (error) {
+                console.error('Error loading documents:', error);
+                return [];
+            }
+        }
+
+        async function getNewUsersToday(users = null) {
+            const userList = users || await getAllUsers();
+            const today = new Date().toDateString();
+            return userList.filter(user => 
+                new Date(user.registration_date).toDateString() === today
+            ).length;
+        }
+
+        async function loadRecentActivity(users, applications) {
+            try {
+                // Get recent users (last 5)
+                const recentUsers = users.slice(0, 5);
+                
+                // Get recent applications (last 5)
+                const recentApplications = applications.slice(0, 5);
+                
+                const container = document.getElementById('recentActivity');
+                
+                const activityItems = [
+                    ...recentUsers.map(user => `
+                        <div class="activity-item">
+                            <strong>New User Registration</strong>
+                            <br>
+                            <small>${user.name} ${user.surname} from ${user.location}</small>
+                            <br>
+                            <small>${new Date(user.registration_date).toLocaleDateString()}</small>
+                        </div>
+                    `),
+                    ...recentApplications.map(app => `
+                        <div class="activity-item">
+                            <strong>New ${app.type} Application</strong>
+                            <br>
+                            <small>${app.profiles.name} ${app.profiles.surname} applied for ${app.type === 'training' ? app.training_opportunities.title : app.job_opportunities.title}</small>
+                            <br>
+                            <small>${new Date(app.application_date).toLocaleDateString()}</small>
+                        </div>
+                    `)
+                ].slice(0, 10); // Show max 10 recent activities
+
+                container.innerHTML = activityItems.join('');
+            } catch (error) {
+                console.error('Error loading recent activity:', error);
+            }
+        }
+
+        async function loadUsersTable(users = null) {
+            try {
+                const userList = users || await getAllUsers();
+                const tbody = document.getElementById('usersTableBody');
+                
+                tbody.innerHTML = userList.map(user => `
+                    <tr>
+                        <td>${user.name} ${user.surname}</td>
+                        <td>${user.email}</td>
+                        <td>${user.location}</td>
+                        <td>${user.employment_status}</td>
+                        <td>${user.role}</td>
+                        <td>${user.last_login ? new Date(user.last_login).toLocaleDateString() : 'Never'}</td>
+                        <td>
+                            <span class="status-badge ${user.is_active ? 'status-verified' : 'status-rejected'}">
+                                ${user.is_active ? 'Active' : 'Inactive'}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-secondary btn-small" onclick="viewUserDetails('${user.id}')">View</button>
+                            <button class="btn btn-secondary btn-small" onclick="editUserRole('${user.id}')">Edit Role</button>
+                            <button class="btn btn-secondary btn-small" onclick="toggleUserStatus('${user.id}', ${user.is_active})">
+                                ${user.is_active ? 'Deactivate' : 'Activate'}
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading users table:', error);
+                showNotification('Error loading users data', 'error');
+            }
+        }
+
+        async function loadTrainingOpportunities() {
+            try {
+                const trainingList = await getAllTraining();
+                const tbody = document.getElementById('trainingTableBody');
+                
+                tbody.innerHTML = trainingList.map(training => `
+                    <tr>
+                        <td>${training.title}</td>
+                        <td>${training.training_providers.name}</td>
+                        <td>${training.training_categories.name}</td>
+                        <td>${training.location}</td>
+                        <td>${training.application_deadline ? new Date(training.application_deadline).toLocaleDateString() : 'No deadline'}</td>
+                        <td>
+                            <span class="status-badge status-${training.status}">
+                                ${training.status}
+                            </span>
+                        </td>
+                        <td>${training.current_participants || 0} / ${training.max_participants || 'N/A'}</td>
+                        <td>
+                            <button class="btn btn-secondary btn-small" onclick="viewTrainingDetails('${training.id}')">View</button>
+                            <button class="btn btn-secondary btn-small" onclick="editTraining('${training.id}')">Edit</button>
+                            <button class="btn btn-secondary btn-small" onclick="toggleTrainingStatus('${training.id}', '${training.status}')">
+                                ${training.status === 'published' ? 'Unpublish' : 'Publish'}
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading training table:', error);
+                showNotification('Error loading training data', 'error');
+            }
+        }
+
+        async function loadJobOpportunities() {
+            try {
+                const jobsList = await getAllJobs();
+                const tbody = document.getElementById('jobsTableBody');
+                
+                tbody.innerHTML = jobsList.map(job => `
+                    <tr>
+                        <td>${job.title}</td>
+                        <td>${job.employers.name}</td>
+                        <td>${job.job_categories.name}</td>
+                        <td>${job.location}</td>
+                        <td>${job.job_type}</td>
+                        <td>${job.application_deadline ? new Date(job.application_deadline).toLocaleDateString() : 'No deadline'}</td>
+                        <td>
+                            <span class="status-badge status-${job.status}">
+                                ${job.status}
+                            </span>
+                        </td>
+                        <td>${job.views_count || 0}</td>
+                        <td>
+                            <button class="btn btn-secondary btn-small" onclick="viewJobDetails('${job.id}')">View</button>
+                            <button class="btn btn-secondary btn-small" onclick="editJob('${job.id}')">Edit</button>
+                            <button class="btn btn-secondary btn-small" onclick="toggleJobStatus('${job.id}', '${job.status}')">
+                                ${job.status === 'published' ? 'Unpublish' : 'Publish'}
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading jobs table:', error);
+                showNotification('Error loading jobs data', 'error');
+            }
+        }
+
+        async function loadApplications() {
+            try {
+                const applicationsList = await getAllApplications();
+                const tbody = document.getElementById('applicationsTableBody');
+                
+                tbody.innerHTML = applicationsList.map(app => `
+                    <tr>
+                        <td>${app.profiles.name} ${app.profiles.surname}</td>
+                        <td>${app.type === 'training' ? app.training_opportunities.title : app.job_opportunities.title}</td>
+                        <td>${app.type === 'training' ? 'Training' : 'Job'}</td>
+                        <td>${new Date(app.application_date).toLocaleDateString()}</td>
+                        <td>
+                            <span class="status-badge status-${app.status}">
+                                ${app.status.replace('_', ' ')}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-secondary btn-small" onclick="viewApplicationDetails('${app.id}', '${app.type}')">View</button>
+                            <button class="btn btn-secondary btn-small" onclick="updateApplicationStatus('${app.id}', '${app.type}')">Update Status</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading applications table:', error);
+                showNotification('Error loading applications data', 'error');
+            }
+        }
+
+        async function loadDocumentsForVerification() {
+            try {
+                const documentsList = await getPendingDocuments();
+                const tbody = document.getElementById('documentsTableBody');
+                
+                tbody.innerHTML = documentsList.map(doc => `
+                    <tr>
+                        <td>${doc.profiles.name} ${doc.profiles.surname}</td>
+                        <td>${doc.name}</td>
+                        <td>${doc.document_categories.name}</td>
+                        <td>${new Date(doc.upload_date).toLocaleDateString()}</td>
+                        <td>
+                            <span class="status-badge status-${doc.status}">
+                                ${doc.status}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-secondary btn-small" onclick="viewDocument('${doc.id}')">View</button>
+                            <button class="btn btn-secondary btn-small" onclick="verifyDocument('${doc.id}', 'verified')">Verify</button>
+                            <button class="btn btn-secondary btn-small" onclick="verifyDocument('${doc.id}', 'rejected')">Reject</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading documents table:', error);
+                showNotification('Error loading documents data', 'error');
+            }
+        }
+
+        async function loadProvidersAndCategories() {
+            try {
+                // Load training providers
+                const { data: providers, error: providersError } = await supabase
+                    .from('training_providers')
+                    .select('*')
+                    .eq('is_active', true);
+
+                // Load training categories
+                const { data: trainingCategories, error: trainingCatError } = await supabase
+                    .from('training_categories')
+                    .select('*')
+                    .eq('is_active', true);
+
+                // Load employers
+                const { data: employers, error: employersError } = await supabase
+                    .from('employers')
+                    .select('*')
+                    .eq('is_active', true);
+
+                // Load job categories
+                const { data: jobCategories, error: jobCatError } = await supabase
+                    .from('job_categories')
+                    .select('*')
+                    .eq('is_active', true);
+
+                if (!providersError && providers) {
+                    const providerSelect = document.getElementById('trainingProvider');
+                    providerSelect.innerHTML = '<option value="">Select Provider</option>' +
+                        providers.map(provider => `<option value="${provider.id}">${provider.name}</option>`).join('');
+                }
+
+                if (!trainingCatError && trainingCategories) {
+                    const categorySelect = document.getElementById('trainingCategory');
+                    categorySelect.innerHTML = '<option value="">Select Category</option>' +
+                        trainingCategories.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('');
+                }
+
+                if (!employersError && employers) {
+                    const employerSelect = document.getElementById('jobEmployer');
+                    employerSelect.innerHTML = '<option value="">Select Employer</option>' +
+                        employers.map(employer => `<option value="${employer.id}">${employer.name}</option>`).join('');
+                }
+
+                if (!jobCatError && jobCategories) {
+                    const jobCategorySelect = document.getElementById('jobCategory');
+                    jobCategorySelect.innerHTML = '<option value="">Select Category</option>' +
+                        jobCategories.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('');
+                }
+
+            } catch (error) {
+                console.error('Error loading providers and categories:', error);
+            }
+        }
+
+        function setupNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all items
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    contentSections.forEach(section => section.classList.remove('active'));
+                    
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    
+                    // Show corresponding section
+                    const targetId = this.getAttribute('href').substring(1);
+                    document.getElementById(targetId).classList.add('active');
+                    
+                    // Refresh data if needed
+                    if (targetId === 'users') {
+                        loadUsersTable();
+                    } else if (targetId === 'overview') {
+                        loadDashboardData();
+                        initializeCharts();
+                    } else if (targetId === 'training') {
+                        loadTrainingOpportunities();
+                    } else if (targetId === 'jobs') {
+                        loadJobOpportunities();
+                    } else if (targetId === 'applications') {
+                        loadApplications();
+                    } else if (targetId === 'documents') {
+                        loadDocumentsForVerification();
+                    }
+                });
+            });
+        }
+
+        function setupFormHandlers() {
+            // Training form
+            const trainingForm = document.getElementById('trainingForm');
+            if (trainingForm) {
+                trainingForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const formData = new FormData(this);
+                    
+                    const trainingData = {
+                        title: formData.get('title'),
+                        description: formData.get('description'),
+                        provider_id: formData.get('provider_id'),
+                        category_id: formData.get('category_id'),
+                        training_type: formData.get('training_type'),
+                        location: formData.get('location'),
+                        duration: formData.get('duration'),
+                        application_deadline: formData.get('application_deadline'),
+                        max_participants: parseInt(formData.get('max_participants')) || null,
+                        status: 'published',
+                        is_active: true,
+                        created_by: currentUser.id
+                    };
+
+                    try {
+                        const { error } = await supabase
+                            .from('training_opportunities')
+                            .insert([trainingData]);
+
+                        if (error) throw error;
+
+                        showNotification('Training opportunity created successfully!', 'success');
+                        closeModal('addTrainingModal');
+                        await loadTrainingOpportunities();
+                        this.reset();
+                    } catch (error) {
+                        showNotification('Error creating training: ' + error.message, 'error');
+                    }
+                });
+            }
+
+            // Job form
+            const jobForm = document.getElementById('jobForm');
+            if (jobForm) {
+                jobForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const formData = new FormData(this);
+                    
+                    const jobData = {
+                        title: formData.get('title'),
+                        description: formData.get('description'),
+                        employer_id: formData.get('employer_id'),
+                        category_id: formData.get('category_id'),
+                        job_type: formData.get('job_type'),
+                        location: formData.get('location'),
+                        salary_range: formData.get('salary_range'),
+                        application_deadline: formData.get('application_deadline'),
+                        status: 'published',
+                        is_active: true,
+                        created_by: currentUser.id
+                    };
+
+                    try {
+                        const { error } = await supabase
+                            .from('job_opportunities')
+                            .insert([jobData]);
+
+                        if (error) throw error;
+
+                        showNotification('Job opportunity created successfully!', 'success');
+                        closeModal('addJobModal');
+                        await loadJobOpportunities();
+                        this.reset();
+                    } catch (error) {
+                        showNotification('Error creating job: ' + error.message, 'error');
+                    }
+                });
+            }
+        }
+
+        function initializeCharts() {
+            if (typeof Chart === 'undefined') {
+                console.error('Chart.js is not loaded');
+                return;
+            }
+
+            createLocationChart();
+            createEmploymentChart();
+            createRegistrationTrendChart();
+            createAgeDistributionChart();
+            createSkillsChart();
+            createSuccessRateChart();
+        }
+
+        async function createLocationChart() {
+            const ctx = document.getElementById('locationChart');
+            if (!ctx) return;
+
+            const users = await getAllUsers();
+            const locationCounts = {};
+            
+            users.forEach(user => {
+                if (user.location) {
+                    locationCounts[user.location] = (locationCounts[user.location] || 0) + 1;
+                }
+            });
+
+            if (charts.locationChart) {
+                charts.locationChart.destroy();
+            }
+
+            charts.locationChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(locationCounts),
+                    datasets: [{
+                        label: 'Users by Location',
+                        data: Object.values(locationCounts),
+                        backgroundColor: [
+                            '#4CAF50', '#2196F3', '#FF9800', '#9C27B0', '#E91E63'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'User Distribution by Location'
+                        }
+                    }
+                }
+            });
+        }
+
+        async function createEmploymentChart() {
+            const ctx = document.getElementById('employmentChart');
+            if (!ctx) return;
+
+            const users = await getAllUsers();
+            const employmentCounts = {};
+            
+            users.forEach(user => {
+                if (user.employment_status) {
+                    employmentCounts[user.employment_status] = (employmentCounts[user.employment_status] || 0) + 1;
+                }
+            });
+
+            if (charts.employmentChart) {
+                charts.employmentChart.destroy();
+            }
+
+            charts.employmentChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(employmentCounts),
+                    datasets: [{
+                        data: Object.values(employmentCounts),
+                        backgroundColor: [
+                            '#4CAF50', '#F44336', '#2196F3', '#FF9800', '#9C27B0'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Employment Status Distribution'
+                        }
+                    }
+                }
+            });
+        }
+
+        async function createRegistrationTrendChart() {
+            const ctx = document.getElementById('registrationTrendChart');
+            if (!ctx) return;
+
+            const users = await getAllUsers();
+            const last30Days = [];
+            const today = new Date();
+            
+            // Generate last 30 days
+            for (let i = 29; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(date.getDate() - i);
+                last30Days.push(date.toDateString());
+            }
+
+            const registrationsByDay = last30Days.map(date => {
+                return users.filter(user => 
+                    new Date(user.registration_date).toDateString() === date
+                ).length;
+            });
+
+            if (charts.registrationTrendChart) {
+                charts.registrationTrendChart.destroy();
+            }
+
+            charts.registrationTrendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: last30Days.map(date => new Date(date).toLocaleDateString()),
+                    datasets: [{
+                        label: 'Daily Registrations',
+                        data: registrationsByDay,
+                        borderColor: '#2196F3',
+                        backgroundColor: 'rgba(33, 150, 243, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Registration Trends (Last 30 Days)'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        async function createAgeDistributionChart() {
+            const ctx = document.getElementById('ageDistributionChart');
+            if (!ctx) return;
+
+            const users = await getAllUsers();
+            const ageGroups = {
+                '18-25': 0,
+                '26-35': 0,
+                '36-45': 0,
+                '46-55': 0,
+                '56+': 0
+            };
+
+            users.forEach(user => {
+                if (user.age) {
+                    if (user.age >= 18 && user.age <= 25) ageGroups['18-25']++;
+                    else if (user.age <= 35) ageGroups['26-35']++;
+                    else if (user.age <= 45) ageGroups['36-45']++;
+                    else if (user.age <= 55) ageGroups['46-55']++;
+                    else ageGroups['56+']++;
+                }
+            });
+
+            if (charts.ageDistributionChart) {
+                charts.ageDistributionChart.destroy();
+            }
+
+            charts.ageDistributionChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: Object.keys(ageGroups),
+                    datasets: [{
+                        data: Object.values(ageGroups),
+                        backgroundColor: [
+                            '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Age Distribution'
+                        }
+                    }
+                }
+            });
+        }
+
+        async function createSkillsChart() {
+            const ctx = document.getElementById('skillsChart');
+            if (!ctx) return;
+
+            const users = await getAllUsers();
+            const skillsCount = {};
+            
+            users.forEach(user => {
+                if (user.skills) {
+                    user.skills.split(',').forEach(skill => {
+                        const cleanSkill = skill.trim().toLowerCase();
+                        if (cleanSkill) {
+                            skillsCount[cleanSkill] = (skillsCount[cleanSkill] || 0) + 1;
+                        }
+                    });
+                }
+            });
+
+            const topSkills = Object.entries(skillsCount)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 8);
+
+            if (charts.skillsChart) {
+                charts.skillsChart.destroy();
+            }
+
+            charts.skillsChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: topSkills.map(([skill]) => skill),
+                    datasets: [{
+                        label: 'Number of Users',
+                        data: topSkills.map(([, count]) => count),
+                        backgroundColor: '#4CAF50'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    indexAxis: 'y',
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Top Skills Among Users'
+                        }
+                    }
+                }
+            });
+        }
+
+        async function createSuccessRateChart() {
+            const ctx = document.getElementById('successRateChart');
+            if (!ctx) return;
+
+            const applications = await getAllApplications();
+            const statusCounts = {
+                accepted: 0,
+                offered: 0,
+                shortlisted: 0,
+                rejected: 0,
+                submitted: 0,
+                under_review: 0
+            };
+
+            applications.forEach(app => {
+                if (statusCounts[app.status] !== undefined) {
+                    statusCounts[app.status]++;
+                }
+            });
+
+            if (charts.successRateChart) {
+                charts.successRateChart.destroy();
+            }
+
+            charts.successRateChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Accepted', 'Offered', 'Shortlisted', 'Rejected', 'Submitted', 'Under Review'],
+                    datasets: [{
+                        data: [
+                            statusCounts.accepted,
+                            statusCounts.offered,
+                            statusCounts.shortlisted,
+                            statusCounts.rejected,
+                            statusCounts.submitted,
+                            statusCounts.under_review
+                        ],
+                        backgroundColor: [
+                            '#4CAF50', '#8BC34A', '#FFC107', '#F44336', '#2196F3', '#FF9800'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Application Status Distribution'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Search and Filter Functions
+        async function searchUsers() {
+            const searchTerm = document.getElementById('userSearch').value.toLowerCase();
+            const filteredUsers = allUsers.filter(user => 
+                user.name.toLowerCase().includes(searchTerm) ||
+                user.surname.toLowerCase().includes(searchTerm) ||
+                user.email.toLowerCase().includes(searchTerm)
+            );
+            await loadUsersTable(filteredUsers);
+        }
+
+        async function applyFilters() {
+            const locationFilter = document.getElementById('locationFilter').value;
+            const employmentFilter = document.getElementById('employmentFilter').value;
+            const roleFilter = document.getElementById('roleFilter').value;
+            
+            let filteredUsers = allUsers;
+            
+            if (locationFilter) {
+                filteredUsers = filteredUsers.filter(user => user.location === locationFilter);
+            }
+            
+            if (employmentFilter) {
+                filteredUsers = filteredUsers.filter(user => user.employment_status === employmentFilter);
+            }
+            
+            if (roleFilter) {
+                filteredUsers = filteredUsers.filter(user => user.role === roleFilter);
+            }
+            
+            await loadUsersTable(filteredUsers);
+        }
+
+        async function clearFilters() {
+            document.getElementById('locationFilter').value = '';
+            document.getElementById('employmentFilter').value = '';
+            document.getElementById('roleFilter').value = '';
+            document.getElementById('userSearch').value = '';
+            await loadUsersTable();
+        }
+
+        // Modal Functions
+        function showAddTrainingModal() {
+            document.getElementById('addTrainingModal').style.display = 'flex';
+        }
+
+        function showAddJobModal() {
+            document.getElementById('addJobModal').style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // User Management Functions
+        async function viewUserDetails(userId) {
+            try {
+                const { data: user, error } = await supabase
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', userId)
+                    .single();
+
+                if (error) throw error;
+
+                alert(`User Details:\nName: ${user.name} ${user.surname}\nEmail: ${user.email}\nLocation: ${user.location}\nEmployment: ${user.employment_status}\nRole: ${user.role}\nSkills: ${user.skills}\nLast Login: ${user.last_login ? new Date(user.last_login).toLocaleDateString() : 'Never'}`);
+            } catch (error) {
+                showNotification('Error loading user details', 'error');
+            }
+        }
+
+        async function editUserRole(userId) {
+            try {
+                const { data: user, error } = await supabase
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', userId)
+                    .single();
+
+                if (error) throw error;
+
+                const newRole = prompt('Enter new role (user, moderator, admin):', user.role);
+                if (newRole && ['user', 'moderator', 'admin'].includes(newRole)) {
+                    const { error: updateError } = await supabase
+                        .from('profiles')
+                        .update({ role: newRole })
+                        .eq('id', userId);
+
+                    if (updateError) throw updateError;
+
+                    showNotification('User role updated successfully!', 'success');
+                    await loadUsersTable();
+                }
+            } catch (error) {
+                showNotification('Error updating user role', 'error');
+            }
+        }
+
+        async function toggleUserStatus(userId, currentStatus) {
+            try {
+                const { error } = await supabase
+                    .from('profiles')
+                    .update({ is_active: !currentStatus })
+                    .eq('id', userId);
+
+                if (error) throw error;
+
+                showNotification(`User ${currentStatus ? 'deactivated' : 'activated'} successfully!`, 'success');
+                await loadUsersTable();
+            } catch (error) {
+                showNotification('Error updating user status', 'error');
+            }
+        }
+
+        // Training Management Functions
+        async function viewTrainingDetails(trainingId) {
+            try {
+                const { data: training, error } = await supabase
+                    .from('training_opportunities')
+                    .select(`
+                        *,
+                        training_providers (name),
+                        training_categories (name)
+                    `)
+                    .eq('id', trainingId)
+                    .single();
+
+                if (error) throw error;
+
+                alert(`Training Details:\nTitle: ${training.title}\nProvider: ${training.training_providers.name}\nCategory: ${training.training_categories.name}\nLocation: ${training.location}\nStatus: ${training.status}\nApplications: ${training.current_participants || 0}/${training.max_participants || 'N/A'}`);
+            } catch (error) {
+                showNotification('Error loading training details', 'error');
+            }
+        }
+
+        async function toggleTrainingStatus(trainingId, currentStatus) {
+            try {
+                const newStatus = currentStatus === 'published' ? 'draft' : 'published';
+                const { error } = await supabase
+                    .from('training_opportunities')
+                    .update({ status: newStatus })
+                    .eq('id', trainingId);
+
+                if (error) throw error;
+
+                showNotification(`Training ${newStatus === 'published' ? 'published' : 'unpublished'} successfully!`, 'success');
+                await loadTrainingOpportunities();
+            } catch (error) {
+                showNotification('Error updating training status', 'error');
+            }
+        }
+
+        // Document Verification Functions
+        async function verifyDocument(documentId, status) {
+            try {
+                const { error } = await supabase
+                    .from('user_documents')
+                    .update({ 
+                        status: status,
+                        verified_by: currentUser.id,
+                        verified_at: new Date().toISOString()
+                    })
+                    .eq('id', documentId);
+
+                if (error) throw error;
+
+                showNotification(`Document ${status} successfully!`, 'success');
+                await loadDocumentsForVerification();
+            } catch (error) {
+                showNotification('Error updating document status', 'error');
+            }
+        }
+
+        // Report Generation Functions
+        async function generateDemographicsReport() {
+            try {
+                const users = await getAllUsers();
+                const output = document.getElementById('reportOutput');
+                
+                const locationCounts = {};
+                const genderCounts = {};
+                const employmentCounts = {};
+                const ageGroups = { '18-25': 0, '26-35': 0, '36-45': 0, '46-55': 0, '56+': 0 };
+                
+                users.forEach(user => {
+                    // Count by location
+                    if (user.location) {
+                        locationCounts[user.location] = (locationCounts[user.location] || 0) + 1;
+                    }
+                    
+                    // Count by gender
+                    if (user.gender) {
+                        genderCounts[user.gender] = (genderCounts[user.gender] || 0) + 1;
+                    }
+                    
+                    // Count by employment status
+                    if (user.employment_status) {
+                        employmentCounts[user.employment_status] = (employmentCounts[user.employment_status] || 0) + 1;
+                    }
+                    
+                    // Count by age group
+                    if (user.age) {
+                        if (user.age >= 18 && user.age <= 25) ageGroups['18-25']++;
+                        else if (user.age <= 35) ageGroups['26-35']++;
+                        else if (user.age <= 45) ageGroups['36-45']++;
+                        else if (user.age <= 55) ageGroups['46-55']++;
+                        else ageGroups['56+']++;
+                    }
+                });
+                
+                output.innerHTML = `
+                    <h3>User Demographics Report</h3>
+                    <p>Generated on: ${new Date().toLocaleString()}</p>
+                    <p>Total Users: ${users.length}</p>
+                    
+                    <h4>Location Distribution</h4>
+                    <ul>
+                        ${Object.entries(locationCounts).map(([location, count]) => 
+                            `<li>${location}: ${count} users (${((count/users.length)*100).toFixed(1)}%)</li>`
+                        ).join('')}
+                    </ul>
+                    
+                    <h4>Gender Distribution</h4>
+                    <ul>
+                        ${Object.entries(genderCounts).map(([gender, count]) => 
+                            `<li>${gender}: ${count} users (${((count/users.length)*100).toFixed(1)}%)</li>`
+                        ).join('')}
+                    </ul>
+                    
+                    <h4>Employment Status</h4>
+                    <ul>
+                        ${Object.entries(employmentCounts).map(([status, count]) => 
+                            `<li>${status}: ${count} users (${((count/users.length)*100).toFixed(1)}%)</li>`
+                        ).join('')}
+                    </ul>
+                    
+                    <h4>Age Distribution</h4>
+                    <ul>
+                        ${Object.entries(ageGroups).map(([ageGroup, count]) => 
+                            `<li>${ageGroup}: ${count} users (${((count/users.length)*100).toFixed(1)}%)</li>`
+                        ).join('')}
+                    </ul>
+                `;
+            } catch (error) {
+                showNotification('Error generating demographics report', 'error');
+            }
+        }
+
+        async function generateSkillsReport() {
+            try {
+                const users = await getAllUsers();
+                const skillsCount = {};
+                
+                users.forEach(user => {
+                    if (user.skills) {
+                        user.skills.split(',').forEach(skill => {
+                            const cleanSkill = skill.trim().toLowerCase();
+                            if (cleanSkill) {
+                                skillsCount[cleanSkill] = (skillsCount[cleanSkill] || 0) + 1;
+                            }
+                        });
+                    }
+                });
+                
+                const output = document.getElementById('reportOutput');
+                output.innerHTML = `
+                    <h3>Skills Inventory Report</h3>
+                    <p>Generated on: ${new Date().toLocaleString()}</p>
+                    <p>Total unique skills: ${Object.keys(skillsCount).length}</p>
+                    
+                    <h4>Top Skills</h4>
+                    <ul>
+                        ${Object.entries(skillsCount)
+                            .sort((a, b) => b[1] - a[1])
+                            .slice(0, 20)
+                            .map(([skill, count]) => 
+                                `<li>${skill}: ${count} users (${((count/users.length)*100).toFixed(1)}%)</li>`
+                            ).join('')}
+                    </ul>
+                `;
+            } catch (error) {
+                showNotification('Error generating skills report', 'error');
+            }
+        }
+
+        // Export Functions
+        async function exportUsersToCSV() {
+            try {
+                const users = await getAllUsers();
+                let csv = 'Name,Email,Phone,Location,Employment Status,Role,Registration Date,Last Login\n';
+                
+                users.forEach(user => {
+                    csv += `"${user.name} ${user.surname}","${user.email}","${user.phone || ''}","${user.location}","${user.employment_status}","${user.role}","${new Date(user.registration_date).toLocaleDateString()}","${user.last_login ? new Date(user.last_login).toLocaleDateString() : 'Never'}"\n`;
+                });
+                
+                downloadFile(csv, 'elidz-users.csv', 'text/csv');
+                showNotification('Users CSV export completed successfully!', 'success');
+            } catch (error) {
+                showNotification('Error exporting users to CSV', 'error');
+            }
+        }
+
+        function downloadFile(content, filename, contentType) {
+            const blob = new Blob([content], { type: contentType });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        async function logout() {
+            await supabase.auth.signOut();
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${type === 'error' ? '#f44336' : type === 'success' ? '#4CAF50' : '#2196F3'};
+                color: white;
+                border-radius: 5px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+                z-index: 1000;
+                max-width: 300px;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

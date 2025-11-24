@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - ELIDZ Skills Portal</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root { 
+            --primary-color: #111111; 
+            --secondary-color: #4CAF50; 
+            --accent-color: #ff6b35; 
+            --text-color: #333; 
+            --light-gray: #f4f4f4; 
+            --border-color: #ddd; 
+            --shadow: 0 2px 10px rgba(0,0,0,0.1); 
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-gray);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: #333;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .logo-section h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .nav {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .welcome-message {
+            font-weight: 500;
+        }
+
+        .btn-login {
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-login:hover {
+            background: #ff6b35;
+            border-color: #ff6b35;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            padding: 2rem 0;
+            flex: 1;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            background: black;
+            color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            padding: 1rem;
+            text-decoration: none;
+            color: white;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: #ff6b35;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .dashboard-content {
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        /* Profile Info Styles */
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .info-item label {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0;
+        }
+
+        .info-section {
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+
+        .info-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #ff6b35;
+            transform: translateY(-2px);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-color);
+            display: block;
+        }
+
+        input, select, textarea {
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            width: 100%;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .edit-form {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Document Styles */
+        .upload-form {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .documents-container {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .document-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .document-item:hover {
+            border-color: #ff6b35;
+            box-shadow: 0 2px 8px rgba(255, 107, 53, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Opportunity Cards */
+        .opportunities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .opportunity-card {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+
+        .opportunity-card:hover {
+            border-left-color: #ff6b35;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.15);
+        }
+
+        .opportunity-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .opportunity-card p {
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        /* Skills Styles */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            background: var(--light-gray);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Applications Styles */
+        .applications-container {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .application-item {
+            padding: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .application-item:hover {
+            border-left-color: #ff6b35;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(255, 107, 53, 0.1);
+        }
+
+        .application-status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-submitted { background: #e3f2fd; color: #1976d2; }
+        .status-under_review { background: #fff3e0; color: #f57c00; }
+        .status-shortlisted { background: #e8f5e8; color: #388e3c; }
+        .status-accepted { background: #e8f5e8; color: #2e7d32; }
+        .status-rejected { background: #ffebee; color: #d32f2f; }
+
+        /* Settings */
+        .settings-options {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .setting-item {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .setting-item:hover {
+            border-left: 4px solid #ff6b35;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .nav-item:hover {
+                transform: translateX(0);
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo-section">
+                <a href="index.html" class="logo-placeholder" style="display:block;">
+                    <img src="elidz-logo.jpeg" alt="ELIDZ Logo" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+                </a>
+                <h1>My Dashboard</h1>
+            </div>
+            <nav class="nav">
+                <span class="welcome-message" id="welcomeMessage">Welcome, User!</span>
+                <a href="#" onclick="logout()" class="btn-login">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-grid">
+                <div class="sidebar">
+                    <nav class="sidebar-nav">
+                        <a href="#profile" class="nav-item active">My Profile</a>
+                        <a href="#documents" class="nav-item">My Documents</a>
+                        <a href="#skills" class="nav-item">My Skills</a>
+                        <a href="#opportunities" class="nav-item">Training Opportunities</a>
+                        <a href="#jobs" class="nav-item">Job Opportunities</a>
+                        <a href="#applications" class="nav-item">My Applications</a>
+                        <a href="#settings" class="nav-item">Account Settings</a>
+                    </nav>
+                </div>
+
+                <div class="dashboard-content">
+                    <!-- Profile Section -->
+                    <div id="profile" class="content-section active">
+                        <div class="section-header">
+                            <h2>My Profile</h2>
+                            <button class="btn btn-secondary" onclick="editProfile()">Edit Profile</button>
+                        </div>
+                        
+                        <div class="profile-info">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <label>Full Name:</label>
+                                    <span id="displayName">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Email:</label>
+                                    <span id="displayEmail">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Phone:</label>
+                                    <span id="displayPhone">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>ID Number:</label>
+                                    <span id="displayIdNumber">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Location:</label>
+                                    <span id="displayLocation">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Sub-location:</label>
+                                    <span id="displaySubLocation">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Gender:</label>
+                                    <span id="displayGender">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Age:</label>
+                                    <span id="displayAge">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Employment Status:</label>
+                                    <span id="displayEmployment">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Current Employer:</label>
+                                    <span id="displayCurrentEmployer">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Years of Experience:</label>
+                                    <span id="displayYearsExperience">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>Highest Qualification:</label>
+                                    <span id="displayHighestQualification">-</span>
+                                </div>
+                            </div>
+
+                            <div class="info-section">
+                                <h3>Address</h3>
+                                <p id="displayAddress">-</p>
+                            </div>
+
+                            <div class="info-section">
+                                <h3>Qualifications</h3>
+                                <p id="displayQualifications">-</p>
+                            </div>
+
+                            <div class="info-section">
+                                <h3>Skills</h3>
+                                <p id="displaySkills">-</p>
+                            </div>
+
+                            <div class="info-section">
+                                <h3>Languages</h3>
+                                <p id="displayLanguages">-</p>
+                            </div>
+
+                            <div class="info-section">
+                                <h3>Certifications</h3>
+                                <p id="displayCertifications">-</p>
+                            </div>
+
+                            <div class="info-section">
+                                <h3>Work Experience</h3>
+                                <p id="displayExperience">-</p>
+                            </div>
+
+                            <div class="info-section">
+                                <h3>Career Goals</h3>
+                                <p id="displayCareerGoals">-</p>
+                            </div>
+                        </div>
+
+                        <!-- Edit Profile Form (Hidden by default) -->
+                        <form id="editProfileForm" class="edit-form" style="display: none;">
+                            <h3>Edit Profile</h3>
+                            <div class="form-group">
+                                <label for="editPhone">Phone Number</label>
+                                <input type="tel" id="editPhone" name="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="editIdNumber">ID Number</label>
+                                <input type="text" id="editIdNumber" name="id_number">
+                            </div>
+                            <div class="form-group">
+                                <label for="editLocation">Location</label>
+                                <select id="editLocation" name="location">
+                                    <option value="east-london">East London</option>
+                                    <option value="buffalo-city">Buffalo City</option>
+                                    <option value="mdantsane">Mdantsane</option>
+                                    <option value="zwelitsha">Zwelitsha</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="editSubLocation">Sub-location</label>
+                                <input type="text" id="editSubLocation" name="sub_location">
+                            </div>
+                            <div class="form-group">
+                                <label for="editAddress">Address</label>
+                                <textarea id="editAddress" name="address"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="editCurrentEmployer">Current Employer</label>
+                                <input type="text" id="editCurrentEmployer" name="current_employer">
+                            </div>
+                            <div class="form-group">
+                                <label for="editCurrentPosition">Current Position</label>
+                                <input type="text" id="editCurrentPosition" name="current_position">
+                            </div>
+                            <div class="form-group">
+                                <label for="editYearsExperience">Years of Experience</label>
+                                <input type="number" id="editYearsExperience" name="years_of_experience" min="0" max="50">
+                            </div>
+                            <div class="form-group">
+                                <label for="editHighestQualification">Highest Qualification</label>
+                                <input type="text" id="editHighestQualification" name="highest_qualification">
+                            </div>
+                            <div class="form-group">
+                                <label for="editQualifications">Qualifications</label>
+                                <textarea id="editQualifications" name="qualifications"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="editSkills">Skills</label>
+                                <textarea id="editSkills" name="skills"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="editLanguages">Languages</label>
+                                <input type="text" id="editLanguages" name="languages" placeholder="e.g., English, Xhosa, Zulu">
+                            </div>
+                            <div class="form-group">
+                                <label for="editCertifications">Certifications</label>
+                                <textarea id="editCertifications" name="certifications"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="editExperience">Work Experience</label>
+                                <textarea id="editExperience" name="experience"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="editCareerGoals">Career Goals</label>
+                                <textarea id="editCareerGoals" name="career_goals"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                                <button type="button" class="btn btn-secondary" onclick="cancelEdit()">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Documents Section -->
+                    <div id="documents" class="content-section">
+                        <div class="section-header">
+                            <h2>My Documents</h2>
+                        </div>
+                        <div class="documents-upload">
+                            <h3>Upload Documents</h3>
+                            <form id="uploadForm" class="upload-form">
+                                <div class="form-group">
+                                    <label for="documentCategory">Document Category</label>
+                                    <select id="documentCategory" name="documentCategory">
+                                        <option value="">Select Category</option>
+                                        <!-- Categories will be loaded dynamically -->
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="documentName">Document Name</label>
+                                    <input type="text" id="documentName" name="documentName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="documentFile">Choose File</label>
+                                    <input type="file" id="documentFile" name="documentFile" accept=".pdf,.doc,.docx,.jpg,.png">
+                                </div>
+                                <div class="form-group">
+                                    <label for="documentDescription">Description (Optional)</label>
+                                    <textarea id="documentDescription" name="documentDescription"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Upload Document</button>
+                            </form>
+                        </div>
+                        <div class="documents-list">
+                            <h3>My Uploaded Documents</h3>
+                            <div id="documentsContainer" class="documents-container">
+                                <!-- Documents will be listed here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills Section -->
+                    <div id="skills" class="content-section">
+                        <div class="section-header">
+                            <h2>My Skills</h2>
+                            <button class="btn btn-secondary" onclick="showAddSkillForm()">Add Skill</button>
+                        </div>
+                        <div class="skills-container">
+                            <div>
+                                <h3>Current Skills</h3>
+                                <div id="skillsList" class="skills-list">
+                                    <!-- Skills will be listed here -->
+                                </div>
+                            </div>
+                            <div id="addSkillForm" style="display: none;">
+                                <h3>Add New Skill</h3>
+                                <form id="skillForm" class="upload-form">
+                                    <div class="form-group">
+                                        <label for="skillSelect">Skill</label>
+                                        <select id="skillSelect" name="skill_id">
+                                            <option value="">Select a skill</option>
+                                            <!-- Skills will be loaded dynamically -->
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="proficiencyLevel">Proficiency Level</label>
+                                        <select id="proficiencyLevel" name="proficiency_level">
+                                            <option value="beginner">Beginner</option>
+                                            <option value="intermediate">Intermediate</option>
+                                            <option value="advanced">Advanced</option>
+                                            <option value="expert">Expert</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="yearsExperience">Years of Experience</label>
+                                        <input type="number" id="yearsExperience" name="years_of_experience" min="0" max="50" step="0.5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="isCertified" name="is_certified">
+                                            I have a certification for this skill
+                                        </label>
+                                    </div>
+                                    <div class="form-group" id="certificationDetails" style="display: none;">
+                                        <label for="certificationName">Certification Name</label>
+                                        <input type="text" id="certificationName" name="certification_name">
+                                        <label for="certificationDate">Certification Date</label>
+                                        <input type="date" id="certificationDate" name="certification_date">
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn-primary">Add Skill</button>
+                                        <button type="button" class="btn btn-secondary" onclick="hideAddSkillForm()">Cancel</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Training Opportunities Section -->
+                    <div id="opportunities" class="content-section">
+                        <h2>Training Opportunities</h2>
+                        <div class="opportunities-grid" id="opportunitiesGrid">
+                            <!-- Opportunities will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Job Opportunities Section -->
+                    <div id="jobs" class="content-section">
+                        <h2>Job Opportunities</h2>
+                        <div class="opportunities-grid" id="jobsGrid">
+                            <!-- Jobs will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Applications Section -->
+                    <div id="applications" class="content-section">
+                        <h2>My Applications</h2>
+                        <div class="applications-container" id="applicationsContainer">
+                            <!-- Applications will be listed here -->
+                        </div>
+                    </div>
+
+                    <!-- Settings Section -->
+                    <div id="settings" class="content-section">
+                        <h2>Account Settings</h2>
+                        <div class="settings-options">
+                            <div class="setting-item">
+                                <h3>Change Password</h3>
+                                <form id="changePasswordForm">
+                                    <div class="form-group">
+                                        <label for="currentPassword">Current Password</label>
+                                        <input type="password" id="currentPassword" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="newPassword">New Password</label>
+                                        <input type="password" id="newPassword" required minlength="6">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="confirmNewPassword">Confirm New Password</label>
+                                        <input type="password" id="confirmNewPassword" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Update Password</button>
+                                </form>
+                            </div>
+                            <div class="setting-item">
+                                <h3>Notification Preferences</h3>
+                                <form id="notificationPreferencesForm">
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="newsletterOptIn" name="newsletter_opt_in" checked>
+                                            Receive newsletter and updates
+                                        </label>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="jobAlerts" name="job_alerts" checked>
+                                            Receive job alerts
+                                        </label>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Save Preferences</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Supabase Configuration
+        const SUPABASE_URL = 'https://llmhrrhnmhzzgbneiybs.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxsbWhycmhubWh6emdibmVpeWJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM4MzU5MDIsImV4cCI6MjA3OTQxMTkwMn0.IdlLPz1yi1By1qCr2OCzrJJ7Gg_54SpMOMsy7F6h2nA';
+
+        // Initialize Supabase client
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Current user
+        let currentUser = null;
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', async function() {
+            await checkAuth();
+            await loadDashboardData();
+            setupNavigation();
+            setupFormHandlers();
+        });
+
+        async function checkAuth() {
+            // Check if user is logged in
+            const { data: { session } } = await supabase.auth.getSession();
+            if (!session) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Load user profile
+            const { data: profile, error } = await supabase
+                .from('profiles')
+                .select('*')
+                .eq('id', session.user.id)
+                .single();
+
+            if (error || !profile) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            currentUser = profile;
+            document.getElementById('welcomeMessage').textContent = `Welcome, ${profile.name}!`;
+        }
+
+        async function loadDashboardData() {
+            if (!currentUser) return;
+
+            loadProfileData();
+            await loadDocuments();
+            await loadSkills();
+            await loadTrainingOpportunities();
+            await loadJobOpportunities();
+            await loadApplications();
+            await loadDocumentCategories();
+            await loadAvailableSkills();
+            await loadNotificationPreferences();
+        }
+
+        function loadProfileData() {
+            document.getElementById('displayName').textContent = `${currentUser.name} ${currentUser.surname}`;
+            document.getElementById('displayEmail').textContent = currentUser.email;
+            document.getElementById('displayPhone').textContent = currentUser.phone || 'Not provided';
+            document.getElementById('displayIdNumber').textContent = currentUser.id_number || 'Not provided';
+            document.getElementById('displayLocation').textContent = currentUser.location || 'Not specified';
+            document.getElementById('displaySubLocation').textContent = currentUser.sub_location || 'Not specified';
+            document.getElementById('displayGender').textContent = currentUser.gender || 'Not specified';
+            document.getElementById('displayAge').textContent = currentUser.age || 'Not specified';
+            document.getElementById('displayEmployment').textContent = currentUser.employment_status || 'Not specified';
+            document.getElementById('displayCurrentEmployer').textContent = currentUser.current_employer || 'Not specified';
+            document.getElementById('displayYearsExperience').textContent = currentUser.years_of_experience || '0';
+            document.getElementById('displayHighestQualification').textContent = currentUser.highest_qualification || 'Not specified';
+            document.getElementById('displayAddress').textContent = currentUser.address || 'Not provided';
+            document.getElementById('displayQualifications').textContent = currentUser.qualifications || 'Not specified';
+            document.getElementById('displaySkills').textContent = currentUser.skills || 'Not specified';
+            document.getElementById('displayLanguages').textContent = currentUser.languages || 'Not specified';
+            document.getElementById('displayCertifications').textContent = currentUser.certifications || 'Not specified';
+            document.getElementById('displayExperience').textContent = currentUser.experience || 'Not specified';
+            document.getElementById('displayCareerGoals').textContent = currentUser.career_goals || 'Not specified';
+
+            // Pre-fill edit form
+            document.getElementById('editPhone').value = currentUser.phone || '';
+            document.getElementById('editIdNumber').value = currentUser.id_number || '';
+            document.getElementById('editLocation').value = currentUser.location || '';
+            document.getElementById('editSubLocation').value = currentUser.sub_location || '';
+            document.getElementById('editAddress').value = currentUser.address || '';
+            document.getElementById('editCurrentEmployer').value = currentUser.current_employer || '';
+            document.getElementById('editCurrentPosition').value = currentUser.current_position || '';
+            document.getElementById('editYearsExperience').value = currentUser.years_of_experience || '';
+            document.getElementById('editHighestQualification').value = currentUser.highest_qualification || '';
+            document.getElementById('editQualifications').value = currentUser.qualifications || '';
+            document.getElementById('editSkills').value = currentUser.skills || '';
+            document.getElementById('editLanguages').value = currentUser.languages || '';
+            document.getElementById('editCertifications').value = currentUser.certifications || '';
+            document.getElementById('editExperience').value = currentUser.experience || '';
+            document.getElementById('editCareerGoals').value = currentUser.career_goals || '';
+        }
+
+        async function loadDocuments() {
+            try {
+                const { data: documents, error } = await supabase
+                    .from('user_documents')
+                    .select(`
+                        *,
+                        document_categories (name)
+                    `)
+                    .eq('user_id', currentUser.id)
+                    .order('upload_date', { ascending: false });
+
+                if (error) throw error;
+
+                const container = document.getElementById('documentsContainer');
+                if (!documents || documents.length === 0) {
+                    container.innerHTML = '<p>No documents uploaded yet.</p>';
+                    return;
+                }
+
+                container.innerHTML = documents.map(doc => `
+                    <div class="document-item">
+                        <div>
+                            <strong>${doc.name}</strong>
+                            <br>
+                            <small>Category: ${doc.document_categories.name} • Status: <span class="application-status status-${doc.status}">${doc.status}</span> • Uploaded: ${new Date(doc.upload_date).toLocaleDateString()}</small>
+                            ${doc.description ? `<br><small>Description: ${doc.description}</small>` : ''}
+                        </div>
+                        <div>
+                            <button class="btn btn-secondary" onclick="downloadDocument('${doc.id}')">Download</button>
+                            <button class="btn btn-secondary" onclick="deleteDocument('${doc.id}')">Delete</button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading documents:', error);
+                showNotification('Error loading documents', 'error');
+            }
+        }
+
+        async function loadSkills() {
+            try {
+                const { data: userSkills, error } = await supabase
+                    .from('user_skills')
+                    .select(`
+                        *,
+                        skills (name, description)
+                    `)
+                    .eq('user_id', currentUser.id);
+
+                if (error) throw error;
+
+                const container = document.getElementById('skillsList');
+                if (!userSkills || userSkills.length === 0) {
+                    container.innerHTML = '<p>No skills added yet. Click "Add Skill" to get started.</p>';
+                    return;
+                }
+
+                container.innerHTML = userSkills.map(skill => `
+                    <div class="skill-tag">
+                        ${skill.skills.name} 
+                        <small>(${skill.proficiency_level})</small>
+                        ${skill.years_of_experience ? `<small>• ${skill.years_of_experience} yrs</small>` : ''}
+                        ${skill.is_certified ? '<small>• Certified</small>' : ''}
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading skills:', error);
+                showNotification('Error loading skills', 'error');
+            }
+        }
+
+        async function loadTrainingOpportunities() {
+            try {
+                const { data: opportunities, error } = await supabase
+                    .from('training_opportunities')
+                    .select(`
+                        *,
+                        training_providers (name),
+                        training_categories (name)
+                    `)
+                    .eq('is_active', true)
+                    .eq('status', 'published')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                const container = document.getElementById('opportunitiesGrid');
+                if (opportunities && opportunities.length > 0) {
+                    container.innerHTML = opportunities.map(opp => `
+                        <div class="opportunity-card">
+                            <h3>${opp.title}</h3>
+                            <p>${opp.description}</p>
+                            <p><strong>Provider:</strong> ${opp.training_providers.name}</p>
+                            <p><strong>Category:</strong> ${opp.training_categories.name}</p>
+                            <p><strong>Type:</strong> ${opp.training_type}</p>
+                            <p><strong>Location:</strong> ${opp.location}</p>
+                            <p><strong>Duration:</strong> ${opp.duration}</p>
+                            ${opp.application_deadline ? `<p><strong>Deadline:</strong> ${new Date(opp.application_deadline).toLocaleDateString()}</p>` : ''}
+                            <button class="btn btn-primary" onclick="applyForTraining('${opp.id}')">Apply Now</button>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = '<p>No training opportunities available at the moment.</p>';
+                }
+            } catch (error) {
+                console.error('Error loading training opportunities:', error);
+            }
+        }
+
+        async function loadJobOpportunities() {
+            try {
+                const { data: jobs, error } = await supabase
+                    .from('job_opportunities')
+                    .select(`
+                        *,
+                        employers (name),
+                        job_categories (name)
+                    `)
+                    .eq('is_active', true)
+                    .eq('status', 'published')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                const container = document.getElementById('jobsGrid');
+                if (jobs && jobs.length > 0) {
+                    container.innerHTML = jobs.map(job => `
+                        <div class="opportunity-card">
+                            <h3>${job.title}</h3>
+                            <p>${job.description}</p>
+                            <p><strong>Employer:</strong> ${job.employers.name}</p>
+                            <p><strong>Category:</strong> ${job.job_categories.name}</p>
+                            <p><strong>Type:</strong> ${job.job_type}</p>
+                            <p><strong>Location:</strong> ${job.location}</p>
+                            <p><strong>Salary:</strong> ${job.salary_range}</p>
+                            ${job.application_deadline ? `<p><strong>Deadline:</strong> ${new Date(job.application_deadline).toLocaleDateString()}</p>` : ''}
+                            <button class="btn btn-primary" onclick="applyForJob('${job.id}')">Apply Now</button>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = '<p>No job opportunities available at the moment.</p>';
+                }
+            } catch (error) {
+                console.error('Error loading job opportunities:', error);
+            }
+        }
+
+        async function loadApplications() {
+            try {
+                // Load training applications
+                const { data: trainingApps, error: trainingError } = await supabase
+                    .from('training_applications')
+                    .select(`
+                        *,
+                        training_opportunities (title, training_providers (name))
+                    `)
+                    .eq('user_id', currentUser.id)
+                    .order('application_date', { ascending: false });
+
+                // Load job applications
+                const { data: jobApps, error: jobError } = await supabase
+                    .from('job_applications')
+                    .select(`
+                        *,
+                        job_opportunities (title, employers (name))
+                    `)
+                    .eq('user_id', currentUser.id)
+                    .order('application_date', { ascending: false });
+
+                if (trainingError) throw trainingError;
+                if (jobError) throw jobError;
+
+                const container = document.getElementById('applicationsContainer');
+                const allApplications = [
+                    ...(trainingApps || []).map(app => ({ ...app, type: 'training' })),
+                    ...(jobApps || []).map(app => ({ ...app, type: 'job' }))
+                ].sort((a, b) => new Date(b.application_date) - new Date(a.application_date));
+
+                if (allApplications.length === 0) {
+                    container.innerHTML = '<p>No applications submitted yet.</p>';
+                    return;
+                }
+
+                container.innerHTML = allApplications.map(app => `
+                    <div class="application-item">
+                        <h4>${app.type === 'training' ? app.training_opportunities.title : app.job_opportunities.title}</h4>
+                        <p><strong>Type:</strong> ${app.type === 'training' ? 'Training' : 'Job'}</p>
+                        <p><strong>Provider:</strong> ${app.type === 'training' ? app.training_opportunities.training_providers.name : app.job_opportunities.employers.name}</p>
+                        <p><strong>Applied:</strong> ${new Date(app.application_date).toLocaleDateString()}</p>
+                        <p><strong>Status:</strong> <span class="application-status status-${app.status}">${app.status.replace('_', ' ')}</span></p>
+                        ${app.status_updated_at ? `<p><strong>Last Updated:</strong> ${new Date(app.status_updated_at).toLocaleDateString()}</p>` : ''}
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading applications:', error);
+                showNotification('Error loading applications', 'error');
+            }
+        }
+
+        async function loadDocumentCategories() {
+            try {
+                const { data: categories, error } = await supabase
+                    .from('document_categories')
+                    .select('*')
+                    .eq('is_active', true)
+                    .order('name');
+
+                if (error) throw error;
+
+                const select = document.getElementById('documentCategory');
+                if (categories && categories.length > 0) {
+                    select.innerHTML = '<option value="">Select Category</option>' + 
+                        categories.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('');
+                }
+            } catch (error) {
+                console.error('Error loading document categories:', error);
+            }
+        }
+
+        async function loadAvailableSkills() {
+            try {
+                const { data: skills, error } = await supabase
+                    .from('skills')
+                    .select('*')
+                    .eq('is_active', true)
+                    .order('name');
+
+                if (error) throw error;
+
+                const select = document.getElementById('skillSelect');
+                if (skills && skills.length > 0) {
+                    select.innerHTML = '<option value="">Select a skill</option>' + 
+                        skills.map(skill => `<option value="${skill.id}">${skill.name}</option>`).join('');
+                }
+            } catch (error) {
+                console.error('Error loading skills:', error);
+            }
+        }
+
+        async function loadNotificationPreferences() {
+            document.getElementById('newsletterOptIn').checked = currentUser.newsletter_opt_in;
+            document.getElementById('jobAlerts').checked = currentUser.job_alerts;
+        }
+
+        function setupNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all items
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    contentSections.forEach(section => section.classList.remove('active'));
+                    
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    
+                    // Show corresponding section
+                    const targetId = this.getAttribute('href').substring(1);
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+        }
+
+        function setupFormHandlers() {
+            // Document upload form
+          // Document upload form
+const uploadForm = document.getElementById('uploadForm');
+if (uploadForm) {
+    uploadForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const fileInput = document.getElementById('documentFile');
+        const file = fileInput.files[0];
+        
+        if (file && file.size > 0) {
+            try {
+                // Get and validate category ID
+                const categoryId = formData.get('documentCategory');
+                if (!categoryId) {
+                    showNotification('Please select a document category.', 'error');
+                    return;
+                }
+
+                // Validate category ID is a valid UUID
+                const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+                if (!uuidRegex.test(categoryId)) {
+                    showNotification('Invalid category selected.', 'error');
+                    return;
+                }
+
+                // Upload file to Supabase Storage
+                const fileExt = file.name.split('.').pop();
+                const fileName = `${Math.random()}.${fileExt}`;
+                const filePath = `documents/${currentUser.id}/${fileName}`;
+
+                console.log('Uploading file...', {
+                    categoryId: categoryId,
+                    filePath: filePath,
+                    fileSize: file.size
+                });
+
+                const { error: uploadError } = await supabase.storage
+                    .from('documents')
+                    .upload(filePath, file);
+
+                if (uploadError) throw uploadError;
+
+                // Create document record with PROPER UUID handling
+                const documentData = {
+                    user_id: currentUser.id, // This should be a valid UUID from auth
+                    category_id: categoryId, // This should be a valid UUID from select
+                    name: formData.get('documentName') || file.name,
+                    file_name: fileName,
+                    file_path: filePath,
+                    file_size: file.size,
+                    file_type: fileExt,
+                    mime_type: file.type,
+                    description: formData.get('documentDescription') || null, // Use null instead of empty string
+                    status: 'pending'
+                };
+
+                console.log('Inserting document data:', documentData);
+
+                const { data, error: dbError } = await supabase
+                    .from('user_documents')
+                    .insert([documentData])
+                    .select();
+
+                if (dbError) throw dbError;
+
+                showNotification('Document uploaded successfully!', 'success');
+                await loadDocuments();
+                this.reset();
+            } catch (error) {
+                console.error('Upload error details:', error);
+                showNotification('Error uploading document: ' + error.message, 'error');
+            }
+        } else {
+            showNotification('Please select a file to upload.', 'error');
+        }
+    });
+}
+            // Change password form
+            const changePasswordForm = document.getElementById('changePasswordForm');
+            if (changePasswordForm) {
+                changePasswordForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const newPassword = document.getElementById('newPassword').value;
+                    const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+                    
+                    if (newPassword !== confirmNewPassword) {
+                        showNotification('New passwords do not match.', 'error');
+                        return;
+                    }
+                    
+                    try {
+                        const { error } = await supabase.auth.updateUser({
+                            password: newPassword
+                        });
+
+                        if (error) throw error;
+                        
+                        showNotification('Password updated successfully!', 'success');
+                        this.reset();
+                    } catch (error) {
+                        showNotification('Error updating password: ' + error.message, 'error');
+                    }
+                });
+            }
+
+            // Edit profile form
+            const editProfileForm = document.getElementById('editProfileForm');
+            if (editProfileForm) {
+                editProfileForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const updates = {
+                        phone: document.getElementById('editPhone').value,
+                        id_number: document.getElementById('editIdNumber').value,
+                        location: document.getElementById('editLocation').value,
+                        sub_location: document.getElementById('editSubLocation').value,
+                        address: document.getElementById('editAddress').value,
+                        current_employer: document.getElementById('editCurrentEmployer').value,
+                        current_position: document.getElementById('editCurrentPosition').value,
+                        years_of_experience: parseInt(document.getElementById('editYearsExperience').value) || 0,
+                        highest_qualification: document.getElementById('editHighestQualification').value,
+                        qualifications: document.getElementById('editQualifications').value,
+                        skills: document.getElementById('editSkills').value,
+                        languages: document.getElementById('editLanguages').value,
+                        certifications: document.getElementById('editCertifications').value,
+                        experience: document.getElementById('editExperience').value,
+                        career_goals: document.getElementById('editCareerGoals').value
+                    };
+
+                    try {
+                        const { data, error } = await supabase
+                            .from('profiles')
+                            .update(updates)
+                            .eq('id', currentUser.id)
+                            .select()
+                            .single();
+
+                        if (error) throw error;
+
+                        currentUser = data;
+                        localStorage.setItem('currentUser', JSON.stringify(data));
+                        
+                        showNotification('Profile updated successfully!', 'success');
+                        cancelEdit();
+                        loadProfileData();
+                    } catch (error) {
+                        showNotification('Error updating profile: ' + error.message, 'error');
+                    }
+                });
+            }
+
+            // Skill form
+            const skillForm = document.getElementById('skillForm');
+            if (skillForm) {
+                skillForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const formData = new FormData(this);
+                    
+                    const skillData = {
+                        user_id: currentUser.id,
+                        skill_id: formData.get('skill_id'),
+                        proficiency_level: formData.get('proficiency_level'),
+                        years_of_experience: parseFloat(formData.get('years_of_experience')) || null,
+                        is_certified: formData.get('is_certified') === 'on',
+                        certification_name: formData.get('certification_name') || null,
+                        certification_date: formData.get('certification_date') || null
+                    };
+
+                    try {
+                        const { error } = await supabase
+                            .from('user_skills')
+                            .insert([skillData]);
+
+                        if (error) throw error;
+
+                        showNotification('Skill added successfully!', 'success');
+                        await loadSkills();
+                        hideAddSkillForm();
+                        this.reset();
+                    } catch (error) {
+                        showNotification('Error adding skill: ' + error.message, 'error');
+                    }
+                });
+            }
+
+            // Notification preferences form
+            const notificationForm = document.getElementById('notificationPreferencesForm');
+            if (notificationForm) {
+                notificationForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const updates = {
+                        newsletter_opt_in: document.getElementById('newsletterOptIn').checked,
+                        job_alerts: document.getElementById('jobAlerts').checked
+                    };
+
+                    try {
+                        const { error } = await supabase
+                            .from('profiles')
+                            .update(updates)
+                            .eq('id', currentUser.id);
+
+                        if (error) throw error;
+
+                        showNotification('Notification preferences updated!', 'success');
+                    } catch (error) {
+                        showNotification('Error updating preferences: ' + error.message, 'error');
+                    }
+                });
+            }
+
+            // Certification checkbox handler
+            document.getElementById('isCertified').addEventListener('change', function() {
+                document.getElementById('certificationDetails').style.display = 
+                    this.checked ? 'block' : 'none';
+            });
+        }
+
+        async function downloadDocument(documentId) {
+            try {
+                const { data: document, error: docError } = await supabase
+                    .from('user_documents')
+                    .select('*')
+                    .eq('id', documentId)
+                    .single();
+
+                if (docError) throw docError;
+
+                const { data, error } = await supabase.storage
+                    .from('documents')
+                    .download(document.file_path);
+
+                if (error) throw error;
+
+                // Create download link
+                const url = URL.createObjectURL(data);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = document.file_name;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            } catch (error) {
+                showNotification('Error downloading document: ' + error.message, 'error');
+            }
+        }
+
+        async function deleteDocument(documentId) {
+            if (confirm('Are you sure you want to delete this document?')) {
+                try {
+                    // Get document info first
+                    const { data: document, error: fetchError } = await supabase
+                        .from('user_documents')
+                        .select('*')
+                        .eq('id', documentId)
+                        .single();
+
+                    if (fetchError) throw fetchError;
+
+                    // Delete from storage
+                    const { error: storageError } = await supabase.storage
+                        .from('documents')
+                        .remove([document.file_path]);
+
+                    if (storageError) throw storageError;
+
+                    // Delete from database
+                    const { error: dbError } = await supabase
+                        .from('user_documents')
+                        .delete()
+                        .eq('id', documentId);
+
+                    if (dbError) throw dbError;
+
+                    await loadDocuments();
+                    showNotification('Document deleted successfully!', 'success');
+                } catch (error) {
+                    showNotification('Error deleting document: ' + error.message, 'error');
+                }
+            }
+        }
+
+        async function applyForTraining(trainingId) {
+            try {
+                const { data, error } = await supabase
+                    .from('training_applications')
+                    .insert([{
+                        user_id: currentUser.id,
+                        training_id: trainingId,
+                        status: 'submitted',
+                        application_date: new Date().toISOString()
+                    }]);
+
+                if (error) throw error;
+
+                showNotification('Training application submitted successfully!', 'success');
+                await loadApplications();
+            } catch (error) {
+                showNotification('Error submitting application: ' + error.message, 'error');
+            }
+        }
+
+        async function applyForJob(jobId) {
+            try {
+                const { data, error } = await supabase
+                    .from('job_applications')
+                    .insert([{
+                        user_id: currentUser.id,
+                        job_id: jobId,
+                        status: 'submitted',
+                        application_date: new Date().toISOString()
+                    }]);
+
+                if (error) throw error;
+
+                showNotification('Job application submitted successfully!', 'success');
+                await loadApplications();
+            } catch (error) {
+                showNotification('Error submitting application: ' + error.message, 'error');
+            }
+        }
+
+        function editProfile() {
+            document.querySelector('.profile-info').style.display = 'none';
+            document.getElementById('editProfileForm').style.display = 'block';
+        }
+
+        function cancelEdit() {
+            document.querySelector('.profile-info').style.display = 'block';
+            document.getElementById('editProfileForm').style.display = 'none';
+        }
+
+        function showAddSkillForm() {
+            document.getElementById('addSkillForm').style.display = 'block';
+        }
+
+        function hideAddSkillForm() {
+            document.getElementById('addSkillForm').style.display = 'none';
+            document.getElementById('skillForm').reset();
+        }
+
+        async function logout() {
+            await supabase.auth.signOut();
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${type === 'error' ? '#f44336' : type === 'success' ? '#4CAF50' : '#2196F3'};
+                color: white;
+                border-radius: 5px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+                z-index: 1000;
+                max-width: 300px;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
