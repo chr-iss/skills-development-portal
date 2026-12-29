@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ELIDZ Skills Portal - Build Your Future</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* Reset and Base Styles */
         * {
@@ -41,6 +42,9 @@
             color: white;
             padding: 1rem 0;
             box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .header .container {
@@ -112,22 +116,41 @@
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(135deg,  #111111 0%, #111111 100%);
+            background: linear-gradient(135deg, #111111 0%, #333333 100%);
             color: white;
-            padding: 4rem 0;
+            padding: 6rem 0;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,107,53,0.1)"/></svg>');
+            background-size: cover;
+            opacity: 0.3;
         }
 
         .hero-content h2 {
             font-size: 3rem;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             font-weight: 700;
+            position: relative;
         }
 
         .hero-content p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
             opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
         }
 
         .hero-buttons {
@@ -135,6 +158,7 @@
             gap: 1rem;
             justify-content: center;
             flex-wrap: wrap;
+            position: relative;
         }
 
         /* Button Styles */
@@ -158,6 +182,7 @@
         .btn-primary:hover {
             background: #e55a2b;
             transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
         }
 
         .btn-secondary {
@@ -169,15 +194,45 @@
         .btn-secondary:hover {
             background: white;
             color: var(--primary-color);
+            transform: translateY(-2px);
         }
 
         .btn-full {
             width: 100%;
         }
 
+        /* Stats Section */
+        .stats {
+            background: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-color);
+        }
+
         /* Features Section */
         .features {
-            padding: 4rem 0;
+            padding: 5rem 0;
             background: white;
         }
 
@@ -186,6 +241,17 @@
             font-size: 2.5rem;
             margin-bottom: 3rem;
             color: var(--primary-color);
+            position: relative;
+        }
+
+        .features h3::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 1rem auto;
+            border-radius: 2px;
         }
 
         .features-grid {
@@ -196,34 +262,209 @@
 
         .feature-card {
             text-align: center;
-            padding: 2rem;
+            padding: 2.5rem 2rem;
             border-radius: 10px;
             box-shadow: var(--shadow);
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--accent-color);
         }
 
         .feature-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
         }
 
         .feature-icon {
             font-size: 3rem;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
         }
 
         .feature-card h4 {
             color: var(--primary-color);
             margin-bottom: 1rem;
-            font-size: 1.25rem;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: var(--light-gray);
+            padding: 5rem 0;
+        }
+
+        .testimonials h3 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .author-info h5 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #e55a2b 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .cta-section h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         /* Footer */
         .footer {
             background: var(--primary-color);
             color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--accent-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
             text-align: center;
-            padding: 2rem 0;
-            margin-top: 4rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
         }
 
         /* Responsive Design */
@@ -234,7 +475,11 @@
             }
 
             .hero-content h2 {
-                font-size: 2rem;
+                font-size: 2.2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
             }
 
             .hero-buttons {
@@ -242,8 +487,12 @@
                 align-items: center;
             }
 
-            .features-grid {
+            .features-grid, .testimonials-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .features h3, .testimonials h3 {
+                font-size: 2rem;
             }
         }
     </style>
@@ -277,32 +526,155 @@
         </div>
     </section>
 
-    <section id="features" class="features">
+    <section class="stats">
         <div class="container">
-            <h3>Why Join Our Portal?</h3>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon"></div>
-                    <h4>Skill Development</h4>
-                    <p>Access training opportunities and skill enhancement programs</p>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">5,000+</div>
+                    <div class="stat-label">Trained Professionals</div>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon"></div>
-                    <h4>Employment Opportunities</h4>
-                    <p>Connect with potential employers in the ELIDZ ecosystem</p>
+                <div class="stat-item">
+                    <div class="stat-number">120+</div>
+                    <div class="stat-label">Partner Companies</div>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon"></div>
-                    <h4>Career Tracking</h4>
-                    <p>Monitor your career progress and skill development</p>
+                <div class="stat-item">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">Employment Rate</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Training Programs</div>
                 </div>
             </div>
         </div>
     </section>
 
+    <section id="features" class="features">
+        <div class="container">
+            <h3>Why Join Our Portal?</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h4>Skill Development</h4>
+                    <p>Access training opportunities and skill enhancement programs tailored to industry needs and future job markets.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-briefcase"></i></div>
+                    <h4>Employment Opportunities</h4>
+                    <p>Connect with potential employers in the ELIDZ ecosystem and explore diverse career pathways.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h4>Career Tracking</h4>
+                    <p>Monitor your career progress and skill development with personalized dashboards and progress tracking.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h3>Success Stories</h3>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The ELIDZ Skills Portal transformed my career. I went from unemployed to a skilled technician in just 6 months!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">TS</div>
+                        <div class="author-info">
+                            <h5>Thabo Sithole</h5>
+                            <p>Maintenance Technician</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The training programs are practical and industry-relevant. I secured a job before even completing my course."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">NM</div>
+                        <div class="author-info">
+                            <h5>Nomsa Mthembu</h5>
+                            <p>Quality Assurance Specialist</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "As an employer, I've found skilled, motivated employees through this portal. It's a game-changer for our industry."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JK</div>
+                        <div class="author-info">
+                            <h5>James Khumalo</h5>
+                            <p>Operations Manager</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h3>Ready to Transform Your Career?</h3>
+            <p>Join thousands of professionals who have advanced their careers through our skills development portal.</p>
+            <a href="register.html" class="btn btn-secondary">Register Now</a>
+        </div>
+    </section>
+
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2024 ELIDZ Skills Development Portal. All rights reserved.</p>
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>About ELIDZ</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">Leadership Team</a></li>
+                        <li><a href="#">Partnerships</a></li>
+                        <li><a href="#">News & Updates</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Programs</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Technical Skills</a></li>
+                        <li><a href="#">Business Development</a></li>
+                        <li><a href="#">Digital Literacy</a></li>
+                        <li><a href="#">Leadership Training</a></li>
+                        <li><a href="#">Apprenticeships</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Learning Materials</a></li>
+                        <li><a href="#">Career Guidance</a></li>
+                        <li><a href="#">Industry Reports</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Industrial Park, East London</li>
+                        <li><i class="fas fa-phone"></i> +27 43 702 8200</li>
+                        <li><i class="fas fa-envelope"></i> info@elidz.co.za</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ELIDZ Skills Development Portal. All rights reserved. | <a href="#" style="color: #ccc;">Privacy Policy</a> | <a href="#" style="color: #ccc;">Terms of Service</a></p>
+            </div>
         </div>
     </footer>
 
@@ -346,6 +718,63 @@
                 }
             });
         });
+
+        // Add animation to elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply animation to feature cards and testimonials
+        document.querySelectorAll('.feature-card, .testimonial-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+
+        // Animate stats counter
+        function animateStats() {
+            const statElements = document.querySelectorAll('.stat-number');
+            statElements.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = target + (stat.textContent.includes('%') ? '%' : '+');
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current) + (stat.textContent.includes('%') ? '%' : '+');
+                    }
+                }, 40);
+            });
+        }
+
+        // Trigger stats animation when stats section is in view
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateStats();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
     </script>
 </body>
 </html>

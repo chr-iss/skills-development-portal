@@ -1,0 +1,3 @@
+OPENAI_API_KEY=AIzaSyAY5oROWd2DcNyV8tjl1LqSbdPpETj9fRk
+API_BASE_URL=httplocalhost5500
+NODE_ENV=development

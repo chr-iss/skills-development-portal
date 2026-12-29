@@ -26,10 +26,43 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
             color: var(--text-color);
-            background-color: var(--light-gray);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            
+            /* Background image styles */
+            background-image: url('idz_image.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        /* Blurred background only - no white overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('idz_image.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            filter: blur(8px);
+            z-index: -1;
+        }
+
+        /* Ensure all content stays above the background */
+        .container,
+        .form-container,
+        .header,
+        .footer {
+            position: relative;
+            z-index: 1;
         }
 
         .container {
@@ -40,10 +73,11 @@
 
         /* Header Styles */
         .header {
-            background: #333;
+            background: rgba(51, 51, 51, 0.9); /* Semi-transparent header */
             color: white;
             padding: 1rem 0;
             box-shadow: var(--shadow);
+            backdrop-filter: blur(5px); /* Add blur to header for better integration */
         }
 
         .header .container {
@@ -124,11 +158,12 @@
         .form-container {
             max-width: 500px;
             margin: 0 auto;
-            background: white;
+            background: rgba(255, 255, 255, 0.95); /* Slightly transparent white */
             border-radius: 10px;
             box-shadow: var(--shadow);
             overflow: hidden;
             width: 100%;
+            backdrop-filter: blur(5px); /* Add subtle blur to form container */
         }
 
         .login-form {
@@ -160,11 +195,13 @@
             font-size: 1rem;
             transition: border-color 0.3s ease;
             width: 100%;
+            background: rgba(255, 255, 255, 0.9); /* Slightly transparent inputs */
         }
 
         input:focus {
             outline: none;
             border-color: var(--primary-color);
+            background: white; /* Solid white on focus for better readability */
         }
 
         .checkbox-label {
@@ -255,7 +292,9 @@
         <div class="container">
             <div class="logo-section">
                 <a href="index.html" class="logo-placeholder" style="display:block;">
-                    <img src="elidz-logo.jpeg" alt="ELIDZ Logo" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+                    <div style="width:100%; height:100%; background:#ddd; border-radius:8px; display:flex; align-items:center; justify-content:center;">
+                        ELIDZ
+                    </div>
                 </a>
                 <h1>Welcome Back</h1>
             </div>
@@ -287,18 +326,12 @@
                             <input type="checkbox" name="remember">
                             Remember me
                         </label>
-                      
                     </div>
 
                     <button type="submit" class="btn btn-primary btn-full">Login</button>
                     
-                   
-
                     <div class="form-footer">
                         <p>Don't have an account? <a href="register.html">Register here</a></p>
-                    </div>
-              
-                    
                         <p>Forgot Password? <a href="forgot-password.html">Click here</a></p>
                     </div>
                 </form>
@@ -306,72 +339,70 @@
         </div>
     </section>
 
-   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-    // Supabase Configuration
-    const SUPABASE_URL = 'https://llmhrrhnmhzzgbneiybs.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxsbWhycmhubWh6emdibmVpeWJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM4MzU5MDIsImV4cCI6MjA3OTQxMTkwMn0.IdlLPz1yi1By1qCr2OCzrJJ7Gg_54SpMOMsy7F6h2nA';
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Supabase Configuration
+        const SUPABASE_URL = 'https://llmhrrhnmhzzgbneiybs.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxsbWhycmhubWh6emdibmVpeWJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM4MzU5MDIsImV4cCI6MjA3OTQxMTkwMn0.IdlLPz1yi1By1qCr2OCzrJJ7Gg_54SpMOMsy7F6h2nA';
 
-    // Initialize Supabase client
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        // Initialize Supabase client
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // Updated login functionality
-    document.getElementById('loginForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        
-        const formData = new FormData(this);
-        const email = formData.get('email');
-        const password = formData.get('password');
+        // Updated login functionality
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const email = formData.get('email');
+            const password = formData.get('password');
 
-        try {
-            const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
-                email: email,
-                password: password
-            });
+            try {
+                const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+                    email: email,
+                    password: password
+                });
 
-            if (authError) throw authError;
+                if (authError) throw authError;
 
-            // Get user profile
-            const { data: profile, error: profileError } = await supabase
-                .from('profiles')
-                .select('*')
-                .eq('id', authData.user.id)
-                .single();
+                // Get user profile
+                const { data: profile, error: profileError } = await supabase
+                    .from('profiles')
+                    .select('*')
+                    .eq('id', authData.user.id)
+                    .single();
 
-            if (profileError) throw profileError;
+                if (profileError) throw profileError;
 
-            // Check if user is an employer
-            const { data: employer, error: employerError } = await supabase
-                .from('employers')
-                .select('*')
-                .eq('contact_email', email)
-                .single();
+                // Check if user is an employer
+                const { data: employer, error: employerError } = await supabase
+                    .from('employers')
+                    .select('*')
+                    .eq('contact_email', email)
+                    .single();
 
-            // Update last login
-            await supabase
-                .from('profiles')
-                .update({ last_login: new Date().toISOString() })
-                .eq('id', authData.user.id);
+                // Update last login
+                await supabase
+                    .from('profiles')
+                    .update({ last_login: new Date().toISOString() })
+                    .eq('id', authData.user.id);
 
-            // Store user in localStorage
-            localStorage.setItem('currentUser', JSON.stringify(profile));
+                // Store user in localStorage
+                localStorage.setItem('currentUser', JSON.stringify(profile));
 
-            // Redirect based on role and employer status
-            if (profile.role === 'admin' || profile.role === 'moderator') {
-                window.location.href = 'admin-dashboard.html';
-            } else if (profile.role === 'employer' || employer) {
-                // User is an employer - redirect to employers portal
-                window.location.href = 'employers.html';
-            } else {
-                // Regular user - redirect to user dashboard
-                window.location.href = 'user-dashboard.html';
+                // Redirect based on role and employer status
+                if (profile.role === 'admin' || profile.role === 'moderator') {
+                    window.location.href = 'admin-dashboard.html';
+                } else if (profile.role === 'employer' || employer) {
+                    // User is an employer - redirect to employers portal
+                    window.location.href = 'employers.html';
+                } else {
+                    // Regular user - redirect to user dashboard
+                    window.location.href = 'user-dashboard.html';
+                }
+            } catch (error) {
+                alert('Login failed: ' + error.message);
             }
-        } catch (error) {
-            alert('Login failed: ' + error.message);
-        }
-    });
-</script>
-</body>
-</html>
+        });
+    </script>
 </body>
 </html>
